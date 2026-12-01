@@ -18,7 +18,6 @@ import { bookFor } from "@/lib/routes";
 import { rehabCompareQA } from "./rehab-compare";
 import type { Benefit, Fact, NavKey, PathStep } from "./types";
 import {
-  aestheticsLadder,
   deepDives,
   rehabCoverage,
 } from "./deep";
@@ -383,11 +382,15 @@ const aesHeroFor = (visit = "consult") => ({
 const aesBand = aesBandFor();
 const aesHero = aesHeroFor();
 const aesPath = { title: A.pathTitle, steps: A.path };
-const rung = (i: number): TopicCard => {
-  const r = aestheticsLadder[i];
-  if (!r) throw new Error("topics.ts: missing ladder rung");
-  return { t: r.t, d: r.d, facts: r.facts, meta: r.tag };
-};
+// Nov 2026: each aesthetics page lists the others, in the order of the main page cards, so a visitor can move
+// across the area without going back to the top. Replaces the generic concern cards each page used to repeat.
+export const aesSiblings = (self: string): NonNullable<Topic["related"]> => ({
+  title: draft("More in Medical Aesthetics"),
+  items: [
+    { t: draft("Treatment menu"), d: draft("Every treatment, by area or concern."), page: "aesMenu" },
+    ...(AD.services ?? []).map((x) => ({ t: x.title, d: x.desc, page: x.page })),
+  ].filter((x) => x.page !== self),
+});
 
 const aesthetics: Topic[] = [
   {
@@ -402,10 +405,6 @@ const aesthetics: Topic[] = [
     img: images.services.aesthetics[0],
     imgAlt: draft("Physician planning an injectable treatment with a patient"),
     pills: result(A, 0).tags,
-    cards: {
-      title: A.chooser.title,
-      items: [asCard(result(A, 0)), asCard(result(A, 1)), rung(2)],
-    },
     benefits: { title: A.benefitsTitle, items: A.benefits },
     path: aesPath,
     faq: [
@@ -415,6 +414,7 @@ const aesthetics: Topic[] = [
       dq("aesthetics", "Will it look natural?"),
       dq("aesthetics", "How much does it cost?"),
     ],
+    related: aesSiblings("aesInjectables"),
     band: aesBand,
   },
   {
@@ -432,10 +432,6 @@ const aesthetics: Topic[] = [
     img: images.services.aesthetics[1],
     imgAlt: draft("Aesthetic nurse preparing a skin treatment"),
     pills: result(A, 2).tags,
-    cards: {
-      title: A.chooser.title,
-      items: [asCard(result(A, 2)), asCard(result(A, 3)), rung(0), rung(1)],
-    },
     path: aesPath,
     faq: [
       medicalSkinQA,
@@ -443,6 +439,7 @@ const aesthetics: Topic[] = [
       dq("aesthetics", "Is any of this covered by OHIP?"),
       dq("aesthetics", "Is a consult free?"),
     ],
+    related: aesSiblings("aesSkin"),
     band: aesBandFor("skin"),
   },
   {
@@ -462,7 +459,6 @@ const aesthetics: Topic[] = [
     cta2To: "aesMenu#pricing",
     img: images.services.aesthetics[2],
     imgAlt: draft("Treatment room prepared for a laser consult"),
-    cards: { title: A.chooser.title, items: [asCard(result(A, 4))] },
     path: aesPath,
     faq: [
       fq("Do I need a consultation first?"),
@@ -471,6 +467,7 @@ const aesthetics: Topic[] = [
       fq("How is pricing set?"),
       fq("Who performs treatments?"),
     ],
+    related: aesSiblings("aesLaser"),
     band: aesBandFor("laser"),
   },
   {
@@ -487,7 +484,6 @@ const aesthetics: Topic[] = [
     ...aesHero,
     img: images.services.aesthetics[3],
     imgAlt: draft("Clinician mapping a skin health plan with a patient"),
-    ladder: true,
     regimens: true,
     path: aesPath,
     faq: [
@@ -495,6 +491,7 @@ const aesthetics: Topic[] = [
       dq("aesthetics", "How much does it cost?"),
       dq("aesthetics", "Is a consult free?"),
     ],
+    related: aesSiblings("aesPlans"),
     band: aesBand,
   },
   {
@@ -510,16 +507,13 @@ const aesthetics: Topic[] = [
     coverage: undefined,
     img: images.aesMen,
     imgAlt: draft("A relaxed man sitting in the clinic lounge"),
-    cards: {
-      title: A.chooser.title,
-      items: [asCard(result(A, 0)), asCard(result(A, 2)), asCard(result(A, 4))],
-    },
     path: aesPath,
     faq: [
       dq("aesthetics", "Who does the injections?"),
       dq("aesthetics", "Will it look natural?"),
       dq("aesthetics", "Is a consult free?"),
     ],
+    related: aesSiblings("aesMen"),
     band: aesBand,
   },
 ];

@@ -230,14 +230,19 @@ export const divisions: Record<NavKey, Division> = {
       { label: "Skin", icon: "skin", page: "aesSkin" },
       { label: "Laser", icon: "laser", page: "aesLaser" },
       { label: "Plans", icon: "cycle", page: "aesPlans" },
+      { label: draft("Skincare"), icon: "bag", page: "aesSkincare" },
       { label: "Men", icon: "men", page: "aesMen" },
       { label: "Gift cards", icon: "gift", page: "aesGift" },
     ],
     services: [
       { title: "Injectables", desc: "Neuromodulators and fillers, conservatively planned. Ultrasound is available to map vessels in higher-risk areas when the injector judges it useful.", page: "aesInjectables", image: images.services.aesthetics[0] },
-      { title: "Skin treatments", desc: "Peels, microneedling and medical facials.", page: "aesSkin", image: images.services.aesthetics[1] },
+      // Nov 2026: the skin page now runs four steps, facials to regenerative; the card (and the page lead) says so.
+      { title: "Skin treatments", desc: draft("Medical facials, peels, microneedling and regenerative treatments."), page: "aesSkin", image: images.services.aesthetics[1] },
       { title: "Laser", desc: draft("Hair removal, redness, pigment and texture."), page: "aesLaser", image: images.services.aesthetics[2] },
       { title: "Skin health plans", desc: "A year of care, mapped with your clinician.", page: "aesPlans", image: images.services.aesthetics[3] },
+      // Nov 2026: Skincare and Men's had their own pages but no card here.
+      { title: draft("Skincare we carry"), desc: draft("SkinCeuticals at the clinic, with a home routine built around your skin."), page: "aesSkincare", image: images.services.aesthetics[4] },
+      { title: "Men’s aesthetics", desc: draft("The same treatments, planned for men’s skin and features."), page: "aesMen", image: images.aesMen },
     ],
   },
   rehab: {

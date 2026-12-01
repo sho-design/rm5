@@ -701,7 +701,7 @@ export const aestheticsLadder: LadderRung[] = [
     d: "Medical-grade skincare, light peels and sun protection. Often enough on its own.",
     facts: [
       { k: "Consult", v: "Nurse, 20 min" },
-      { k: "Per visit", v: draft("From $150, plus HST") },
+      { k: "Quoted", v: draft("In writing at consult") },
       { k: "Cadence", v: "Monthly" },
     ],
     h: 300,
@@ -712,7 +712,7 @@ export const aestheticsLadder: LadderRung[] = [
     d: "Microneedling and deeper peels for texture, tone and scarring. A short series.",
     facts: [
       { k: "Consult", v: draft("Nurse, 20 min, with a physician when needed") },
-      { k: "Per visit", v: draft("From $350, plus HST") },
+      { k: "Quoted", v: draft("In writing at consult") },
       { k: "Cadence", v: "4 to 6 weeks, 3 to 6 visits" },
     ],
     h: 360,

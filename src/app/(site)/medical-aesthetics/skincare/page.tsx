@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { RelatedLinks } from "@/components/pages/topic/RelatedLinks";
+import { aesSiblings } from "@/content/topics";
 import { CtaBand, PageHeader } from "@/components/ui";
 import { SkincareList } from "@/components/pages/aesthetics/SkincareList";
 import { SkinRegimens } from "@/components/pages/aesthetics/AesPrograms";
@@ -40,6 +42,7 @@ export default function SkincarePage() {
       <SkinRegimens seeAll={false} />
       <ApplyAndCompare />
       <SkincareList />
+      <RelatedLinks {...aesSiblings("aesSkincare")} />
       <CtaBand
         title={div.footCta ?? ""}
         sub={c.bandSub}

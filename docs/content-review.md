@@ -6,6 +6,15 @@ For a one-page checklist grouped by who approves what, see `docs/launch-signoff.
 
 Approved copy is quoted through guards that fail the build if the source text changes, so only the strings below are unreviewed.
 
+## Medical Aesthetics flow (December 2026)
+
+Sources: `divisions.aesthetics` (`services`, `sub`) in `src/content/divisions.ts`, `aesSiblings` in `src/content/topics.ts`, `aestheticsLadder` in `src/content/deep.ts`.
+
+- **Two new service cards** on the main page: "Skincare we carry" ("SkinCeuticals at the clinic, with a home routine built around your skin.") and "Men’s aesthetics" ("The same treatments, planned for men’s skin and features."). Skincare added to the sub-navigation.
+- **Skin treatments card and page lead** now read "Medical facials, peels, microneedling and regenerative treatments." to match the page's four steps (was "Peels, microneedling and medical facials.").
+- **Ladder prices removed:** steps 1 and 2 said "From $150, plus HST" and "From $350, plus HST", while the FAQ and the treatment menu say prices are given in writing at the consult. Both now read "Quoted: In writing at consult", like injectables, and drop off the fees page. Put figures back only if the clinic wants published starting prices.
+- **"More in Medical Aesthetics"** links (title, "Treatment menu: Every treatment, by area or concern.") on every aesthetics page, the treatment menu and Skincare we carry, replacing the older concern cards that each sub-page repeated.
+
 ## Icons placed on the site (November 2026)
 
 Sub-navigation keeps its original items; six now use better-matching icons (new patients, trigger points, injectables, plans, chiropractic, FAQ). The access chips on Our clinics and Contact were removed in round 24 because they repeated the access text beside them.

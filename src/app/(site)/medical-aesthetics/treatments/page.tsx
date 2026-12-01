@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { RelatedLinks } from "@/components/pages/topic/RelatedLinks";
+import { aesSiblings } from "@/content/topics";
 import { CtaBand, Faq, SubPageHero } from "@/components/ui";
 import { divisions } from "@/content/divisions";
 import { images } from "@/content/images";
@@ -51,6 +53,7 @@ export default function AestheticsMenuPage() {
       </div>
       <AesTools />
       <AesCandidacy />
+      <RelatedLinks {...aesSiblings("aesMenu")} />
       <CtaBand title={div.footCta ?? ""} sub={draft("A consult starts with screening. If a treatment is not right for you, we say so and suggest what is.")} cta={div.cta ?? "Book a consult"} ctaTo={bookFor("aesthetics", "consult")} />
     </>
   );

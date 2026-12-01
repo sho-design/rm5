@@ -126,7 +126,8 @@ export function Offer({
   const book = division === "about" || division === "pain" ? undefined : bookFor(division);
   // Family Medicine: "New patients" is already the first answer in the chooser above, so it is not repeated here,
   // and its six services sit in an even grid instead of one tall feature beside a long stack.
-  const even = division === "family";
+  // Medical Aesthetics (Dec 2026): six services, the same even grid.
+  const even = division === "family" || division === "aesthetics";
   const list = even ? services.filter((s) => s.page !== "register") : services;
   if (!list.length) return null;
   const [first, ...rest] = list;

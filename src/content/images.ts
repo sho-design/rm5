@@ -56,6 +56,8 @@ export const images = {
       u("hf_20260910_060105_0cb3ed00-0123-4bf6-9412-d03a4ea9b74b.png"),
       u("hf_20260910_060106_9b258e31-bb6b-4f3d-9382-a799be178147.png"),
       u("hf_20260910_060105_1363ae38-7a9d-4eea-bee9-380731ae86bf.png"),
+      // Skincare we carry (Dec 2026): a shelf of unlabelled bottles, no brand marks.
+      u("hf_20261201_180645_65725b45-5842-4399-9890-8fd68aaaa7d5.png"),
     ],
     rehab: [
       u("hf_20260910_060114_91d3748a-8c8f-4201-97bc-6399fa640864.png"),

@@ -7,6 +7,7 @@ import { RehabCompare } from "@/components/pages/rehab/RehabCompare";
 import { OceanHandoff } from "@/components/pages/book/OceanHandoff";
 import { oceanRenewalUrl } from "@/lib/ocean";
 import { Ladder } from "@/components/pages/division/Ladder";
+import { RelatedLinks } from "./RelatedLinks";
 import { aestheticsLadder, rehabCoverage } from "@/content/deep";
 import { divisionAccent, divisionTint, divisions, tints } from "@/content/divisions";
 import type { Topic } from "@/content/topics";
@@ -147,24 +148,7 @@ export function TopicPage({ t }: { t: Topic }) {
         <PathSteps title={t.path.title} steps={t.path.steps} ctaTo={band.ctaTo} />
       ) : null}
 
-      {t.related ? (
-        <Section className="flex flex-col gap-5">
-          <Display size="2xs">{t.related.title}</Display>
-          <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            {t.related.items.map((r) => (
-              <SmartLink key={r.t} to={r.page} className="flex items-center justify-between gap-4 rounded-row border border-border bg-card px-5 py-4 transition-colors hover:border-sky">
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-[16px] font-semibold">{r.t}</span>
-                  <span className="text-[13px] text-muted">{r.d}</span>
-                </span>
-                <span aria-hidden className="text-[18px] text-link">
-                  ›
-                </span>
-              </SmartLink>
-            ))}
-          </div>
-        </Section>
-      ) : null}
+      {t.related ? <RelatedLinks title={t.related.title} items={t.related.items} /> : null}
 
       {/* With Ocean set up, the renewal (medications, pharmacy) is filed straight to the chart in OSCAR Pro. */}
       {t.extra === "renewal" ? (
