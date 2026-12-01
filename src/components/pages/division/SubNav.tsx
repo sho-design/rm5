@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { Icon, SmartLink, useHover } from "@/components/ui";
 import type { SubNavItem } from "@/content/types";
 
@@ -9,10 +10,10 @@ function Tile({ item }: { item: SubNavItem }) {
     <SmartLink
       to={item.page}
       {...bind}
-      className="flex flex-col items-center gap-1.5 rounded-[12px] px-1 py-2.5 text-center text-[13px] font-semibold text-primary transition-colors duration-[250ms] md:gap-2.5 md:rounded-[14px] md:px-1.5 md:py-2 md:text-[13px]"
+      className="flex flex-col items-center gap-2 rounded-tile border-[1.5px] border-transparent bg-[color:var(--sn-tint)] px-2 py-3.5 text-center text-[13px] font-semibold text-primary transition-colors duration-[250ms] hover:border-[color:var(--sn-accent)] md:min-w-[118px] md:gap-3 md:px-4 md:py-5 md:text-[14px]"
     >
-      <span className="flex h-9 w-9 items-center justify-center md:h-[72px] md:w-[72px]">
-        <Icon name={item.icon} stroke={1.25} animate={on} className="h-9 w-9 md:h-12 md:w-12" />
+      <span style={{ color: "var(--sn-accent)" }}>
+        <Icon name={item.icon} stroke={1.25} animate={on} className="h-9 w-9 md:h-11 md:w-11" />
       </span>
       {item.label}
     </SmartLink>
@@ -20,13 +21,17 @@ function Tile({ item }: { item: SubNavItem }) {
 }
 
 /**
- * Division sub-navigation: bare line pictograms (prototype iconStyle
- * "lineart") that play their own animation while the tile is hovered or
- * focused (iconHover "custom"). Three-up grid on mobile, one row on desktop.
+ * Division sub-navigation (Dec 2026): tinted tiles in the service line's own colours, the pale tint behind and the
+ * deep accent on the line pictogram, which plays its animation on hover or focus. The border turns the accent on
+ * hover. Three-up grid on phones, one row on desktop. Without a division it falls back to the neutral card colours.
  */
-export function SubNav({ items, label }: { items: readonly SubNavItem[]; label: string }) {
+export function SubNav({ items, label, division }: { items: readonly SubNavItem[]; label: string; division?: string }) {
+  const vars = {
+    "--sn-tint": division ? `var(--div-${division})` : "var(--surface-card)",
+    "--sn-accent": division ? `var(--div-${division}-accent)` : "var(--text-primary)",
+  } as CSSProperties;
   return (
-    <nav aria-label={`${label} sections`} className="grid grid-cols-3 gap-2 border-b border-border pb-4 md:flex md:flex-wrap md:gap-9 md:pb-7">
+    <nav aria-label={`${label} sections`} style={vars} className="grid grid-cols-3 gap-2 border-b border-border pb-4 md:flex md:flex-wrap md:gap-2.5 md:pb-7">
       {items.map((it) => (
         <Tile key={it.label} item={it} />
       ))}

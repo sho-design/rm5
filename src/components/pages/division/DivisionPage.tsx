@@ -38,25 +38,25 @@ export function DivisionPage({ k }: { k: NavKey }) {
 
   return (
     <>
-      {/* One headline per page (design review, Nov 2026): the division name is the page label (h1, subsection size)
-          and the photo headline below carries the message. Two headlines at 84 and 56px competed for attention. */}
+      {/* The division name is the page label (h1). Nov 2026 set it at 32px so it did not compete with the photo
+          headline; Dec 2026 (clinic request) it is the 48px section size, still below the 56px photo headline. */}
       <header className="flex flex-col gap-4 px-4 pt-6 md:gap-7 md:px-content md:pt-12">
         <SmartLink to="home" className="text-[13px] font-medium text-muted md:hidden">
           ‹ {divisionPageCopy.home}
         </SmartLink>
         {isInfusion ? (
           <div className="flex items-end justify-between gap-8">
-            <Display as="h1" size="2xs">
+            <Display as="h1" size="sm">
               {d.label}
             </Display>
             <span className="hidden pb-1 text-[14px] text-muted md:block">{infusionPage.tagline}</span>
           </div>
         ) : (
-          <Display as="h1" size="2xs">
+          <Display as="h1" size="sm">
             {d.label}
           </Display>
         )}
-        <SubNav items={isInfusion ? infusionSub : (d.sub ?? [])} label={d.label} />
+        <SubNav items={isInfusion ? infusionSub : (d.sub ?? [])} label={d.label} division={isAbout ? undefined : k} />
       </header>
 
       {isInfusion ? (
