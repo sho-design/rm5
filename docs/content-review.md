@@ -6,6 +6,10 @@ For a one-page checklist grouped by who approves what, see `docs/launch-signoff.
 
 Approved copy is quoted through guards that fail the build if the source text changes, so only the strings below are unreviewed.
 
+## Infusion Therapy main page (December 2026)
+
+Order: hero, "Pick what brings you in" (the concern route, already on the page), the three doors (drips, Injection Bar, iron), "Why a physician-led clinic", the visit-length line, FAQ, booking. Removed the navy "Drips, shots, ingredients and pricing." block: its drips and shots cards repeated the doors and its "Book a consult" repeated the hero. Its two other cards ("Know what is in the bag", "Prices and memberships") now sit as a row of links under the doors, same wording.
+
 ## Medical Aesthetics flow (December 2026)
 
 Sources: `divisions.aesthetics` (`services`, `sub`) in `src/content/divisions.ts`, `aesSiblings` in `src/content/topics.ts`, `aestheticsLadder` in `src/content/deep.ts`.

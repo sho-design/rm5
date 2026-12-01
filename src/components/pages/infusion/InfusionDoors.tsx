@@ -1,6 +1,7 @@
 import { Display, SmartLink } from "@/components/ui";
 import { infusionPage as ip } from "@/content/divisions";
 import { infusionDoors } from "@/content/infusion-site";
+import type { InfusionLink } from "@/content/home";
 import { DripHeroArt } from "./DripArt";
 
 const tint: Record<string, string> = { drips: "bg-sky-soft", shots: "bg-sun-tint", iron: "bg-sage-tint" };
@@ -53,7 +54,7 @@ function IronArt() {
  * "Wellness and clinical, under one roof." as three ways in. Each card leads with the patient's situation, then
  * names the service, with the moving art of its page and how long it takes. Each card opens the page with that service's interactive tool.
  */
-export function InfusionDoors() {
+export function InfusionDoors({ more = [] }: { more?: InfusionLink[] }) {
   const g = ip.grid;
   return (
     <section className="flex flex-col gap-5 px-4 pt-10 md:gap-6 md:px-content md:pt-16">
@@ -90,6 +91,24 @@ export function InfusionDoors() {
           </li>
         ))}
       </ul>
+      {/* What is in each drip, and pricing: the two things people check before booking (Dec 2026). */}
+      {more.length ? (
+        <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+          {more.map((l) => (
+            <li key={l.k}>
+              <SmartLink to={l.href} className="flex h-full items-center justify-between gap-4 rounded-row border border-border bg-card px-5 py-4 transition-colors hover:border-sage">
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-[16px] font-semibold">{l.t}</span>
+                  <span className="text-[13px] text-muted">{l.d}</span>
+                </span>
+                <span aria-hidden className="text-[18px] text-link">
+                  ›
+                </span>
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }

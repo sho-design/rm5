@@ -13,7 +13,6 @@ const painReferredNote = draft(
 import { AmIDue } from "./AmIDue";
 import { YearNotes } from "./YearNotes";
 import { CoverageChecker } from "./CoverageChecker";
-import { InfusionHandoff } from "./InfusionExtras";
 import { PainGuide } from "./PainGuide";
 import { InfusionDoors } from "@/components/pages/infusion/InfusionDoors";
 
@@ -40,8 +39,8 @@ export function DeepDive({ k, division, dive }: { k: DivisionKey; division: Divi
       {/* Infusion funnel: how you feel, then the menu, then how it works here. The build-a-drip box was removed: its fixed prices did not match the drips page. */}
       {k === "infusion" ? (
         <>
-          <InfusionDoors />
-          <InfusionHandoff links={infusionLinks} />
+          <InfusionDoors more={infusionLinks.filter((l) => l.href !== "drips" && l.href !== "shots")} />
+          {/* Dec 2026: the navy "full menu" block repeated drips and shots from the doors; its ingredients and pricing links sit under the doors now. */}
           {/* The "How an infusion works here" table lives on How it works (Nov 2026). */}
         </>
       ) : null}
