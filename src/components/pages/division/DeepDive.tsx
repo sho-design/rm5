@@ -1,6 +1,6 @@
 import { BenefitStrip, CtaBand, Display, Faq, PathSteps, Section } from "@/components/ui";
 import type { DeepDive as DeepDiveData } from "@/content/deep";
-import { aestheticsLadder, deepFootDefaults, deepFootFallback, rehabCoverage } from "@/content/deep";
+import { deepFootDefaults, deepFootFallback, rehabCoverage } from "@/content/deep";
 import { infusionLinks } from "@/content/home";
 import type { Division, DivisionKey } from "@/content/types";
 import { bookFor, routes } from "@/lib/routes";
@@ -14,9 +14,7 @@ import { AmIDue } from "./AmIDue";
 import { YearNotes } from "./YearNotes";
 import { CoverageChecker } from "./CoverageChecker";
 import { InfusionHandoff } from "./InfusionExtras";
-import { Ladder } from "./Ladder";
 import { PainGuide } from "./PainGuide";
-import { AesFamilies } from "@/components/pages/aesthetics/AesSections";
 import { InfusionDoors } from "@/components/pages/infusion/InfusionDoors";
 
 /**
@@ -47,12 +45,6 @@ export function DeepDive({ k, division, dive }: { k: DivisionKey; division: Divi
           {/* The "How an infusion works here" table lives on How it works (Nov 2026). */}
         </>
       ) : null}
-      {k === "aesthetics" ? (
-        <>
-          <Ladder rungs={aestheticsLadder} />
-          <AesFamilies />
-        </>
-      ) : null}
       {k === "rehab" ? <CoverageChecker options={rehabCoverage} /> : null}
 
       {/* Pain: the facts carry the OHIP answer and the path is the first visit (they were their own pages until Nov 2026). */}
@@ -71,6 +63,8 @@ export function DeepDive({ k, division, dive }: { k: DivisionKey; division: Divi
       ) : (
         <PathSteps id={k === "pain" ? "first-visit" : undefined} className="scroll-mt-24" title={dive.pathTitle} steps={dive.path} />
       )}
+      {/* Aesthetics (Dec 2026): the ladder and the six-family menu preview repeated the service cards and the picker,
+          so the page goes from services to why us, the path, the FAQ and booking. The full menu has the families. */}
       {k === "pain" ? (
         <Section tight>
           {/* A referred 77-year-old found "no need to book" only inside the booking form (round 20). */}

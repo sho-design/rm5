@@ -8,7 +8,6 @@ import { images } from "@/content/images";
 import { draft } from "@/content/review";
 import { bookFor } from "@/lib/routes";
 import { AesMenu } from "@/components/pages/aesthetics/AesMenu";
-import { AesFinder } from "@/components/pages/aesthetics/AesFinder";
 import { EventPlanner } from "@/components/pages/aesthetics/EventPlanner";
 import { AesCandidacy, AesTools } from "@/components/pages/aesthetics/AesSections";
 import { aesPricing } from "@/content/aes-pricing";
@@ -36,7 +35,7 @@ export default function AestheticsMenuPage() {
         cta={div.cta ?? "Book a consult"}
         ctaTo={bookFor("aesthetics", "consult")}
         cta2={draft("Not sure? Start here")}
-        cta2To="#plan"
+        cta2To="/medical-aesthetics#plan"
         coverage={draft("Elective, not covered by OHIP. Physician-led, delivered by nurses and physicians.")}
         tint={div.tint}
         accent={div.accent}
@@ -44,7 +43,6 @@ export default function AestheticsMenuPage() {
         imgAlt=""
         pills={[draft("Screened first"), draft("Written plan"), draft("Care in English and Tiếng Việt")]}
       />
-      <AesFinder />
       <AesMenu />
       <EventPlanner />
       {/* Pricing (was its own page until Nov 2026): prices in writing at the consult, before anything is done. */}

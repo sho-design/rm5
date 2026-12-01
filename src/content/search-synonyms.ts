@@ -135,7 +135,7 @@ export const searchExtras: SearchDoc[] = [
     kind: draft("Medical Aesthetics"),
     label: draft("PRP for thinning hair"),
     sub: draft("Platelet-rich plasma for the scalp, usually a series of 3"),
-    page: "/medical-aesthetics/treatments?concern=hair#plan",
+    page: "/medical-aesthetics?concern=hair#plan",
     keys: "hair loss hair thinning thinning hair losing hair balding bald alopecia receding hairline prp hair prp scalp scalp rung toc",
   },
   // STI testing for anyone, not only under Men's health (a nonbinary tester found it only there).

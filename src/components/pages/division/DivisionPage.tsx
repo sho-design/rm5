@@ -10,7 +10,7 @@ import { storyValues } from "@/content/about";
 import { StoryValues } from "@/components/pages/story/StoryValues";
 import { Hero } from "./Hero";
 import { InfusionHero } from "./InfusionExtras";
-import { AesStartLink } from "@/components/pages/aesthetics/AesSections";
+import { AesFinder } from "@/components/pages/aesthetics/AesFinder";
 import { DeepDiveChooser } from "./DeepDiveChooser";
 import { ConcernPath } from "@/components/pages/infusion/extra/concern/ConcernPath";
 import { Offer } from "./Offer";
@@ -81,7 +81,8 @@ export function DivisionPage({ k }: { k: NavKey }) {
             helper={painHelper}
           />
           {/* Patient first: their concern or situation, then what we offer for it. */}
-          {k === "aesthetics" ? <AesStartLink /> : !isAbout ? <DeepDiveChooser k={k as DivisionKey} dive={deepDives[k as DivisionKey]} /> : null}
+          {/* Aesthetics (Dec 2026): the area and concern picker answers on this page, without a click to the menu. */}
+          {k === "aesthetics" ? <AesFinder /> : !isAbout ? <DeepDiveChooser k={k as DivisionKey} dive={deepDives[k as DivisionKey]} /> : null}
           <Offer services={d.services ?? []} division={k} />
         </>
       )}

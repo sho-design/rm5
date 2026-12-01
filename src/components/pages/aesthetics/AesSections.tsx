@@ -13,7 +13,7 @@ export function AesConcerns({ title = c.concernsTitle }: { title?: string }) {
         <Eyebrow>{c.concernsEyebrow}</Eyebrow>
         <Display size="sm">{title}</Display>
         <p className="pretty max-w-[640px] text-[16px] leading-[1.55] text-secondary">{c.concernsLead}</p>
-        <SmartLink to={`${routes.aesMenu}#plan`} className="text-[15px] font-semibold text-link">
+        <SmartLink to={`${routes.aesthetics}#plan`} className="text-[15px] font-semibold text-link">
           {c.planLink} ›
         </SmartLink>
       </div>
@@ -21,7 +21,7 @@ export function AesConcerns({ title = c.concernsTitle }: { title?: string }) {
         {aesConcerns.map((x) => (
           <li key={x.k}>
             <SmartLink
-              to={`${routes.aesMenu}?concern=${x.k}#plan`}
+              to={`${routes.aesthetics}?concern=${x.k}#plan`}
               className="group flex h-full items-center justify-between gap-4 rounded-card-sm border border-border bg-card px-5 py-4 transition-colors hover:border-lilac"
             >
               <span className="flex flex-col gap-1">
@@ -128,19 +128,3 @@ export function AesFamilies() {
   );
 }
 
-/**
- * Aesthetics home (consolidation, Nov 2026): one line pointing to the face picker on the treatment menu, instead of a
- * second concern picker here.
- */
-export function AesStartLink() {
-  return (
-    <Section className="flex flex-col gap-2">
-      <Eyebrow>{c.concernsEyebrow}</Eyebrow>
-      <Display size="sm">{c.concernsTitle}</Display>
-      <p className="pretty max-w-[640px] text-[16px] leading-[1.55] text-secondary">{c.concernsLead}</p>
-      <SmartLink to={`${routes.aesMenu}#plan`} className="mt-2 w-fit text-[15px] font-semibold text-link">
-        {c.planLink} ›
-      </SmartLink>
-    </Section>
-  );
-}

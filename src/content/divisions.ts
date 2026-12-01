@@ -200,6 +200,9 @@ export const divisions: Record<NavKey, Division> = {
       "Non-surgical aesthetic treatments in a calm setting, personalized to your skin and planned following medical assessment by an authorized prescriber. Individual results vary.",
     cta: "Book a consult",
     ctaPage: bookFor("aesthetics", "consult"),
+    // Dec 2026: visitors who already know the treatment go straight to the menu.
+    cta2: draft("See the treatment menu"),
+    cta2Page: "aesMenu",
     footCta: "Curious where to start?",
     explore: [
       { label: "All Medical Aesthetics", page: "aesthetics" },
