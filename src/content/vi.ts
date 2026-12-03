@@ -112,14 +112,14 @@ export const viRegister = {
   description: draft("Đăng ký với bác sĩ gia đình nói tiếng Việt tại Restoration Medical, Thornhill. Chúng tôi xác nhận trong vòng 2 ngày làm việc."),
   eyebrow: draft("Bệnh nhân mới"),
   h1: draft("Đăng ký với bác sĩ gia đình."),
-  lead: draft("Chỉ mất khoảng hai phút. Chúng tôi xác nhận trong vòng 2 ngày làm việc, rồi hẹn lần khám đầu tiên với bạn: một buổi hẹn dài hơn để bác sĩ hiểu về bạn."),
+  lead: draft("Chỉ mất khoảng hai phút. Chúng tôi xác nhận trong vòng 2 ngày làm việc, rồi hẹn lần khám đầu tiên với bạn: buổi hẹn 20 phút để bác sĩ làm quen với bạn."),
   cta: draft("Mở mẫu đăng ký"),
   imgAlt: draft("Bác sĩ trò chuyện với bệnh nhân trong phòng khám"),
   stepsTitle: draft("Các bước."),
   steps: [
     { t: draft("Điền mẫu đăng ký"), d: draft("Mẫu trực tuyến bằng tiếng Anh, có chỗ chọn Tiếng Việt làm ngôn ngữ ưu tiên. Hoặc gọi chúng tôi, nhân viên nói tiếng Việt sẽ giúp bạn.") },
     { t: draft("Chúng tôi liên lạc lại"), d: draft("Trong vòng 2 ngày làm việc để xác nhận.") },
-    { t: draft("Lần khám đầu tiên"), d: draft("Một buổi hẹn dài hơn để bác sĩ tìm hiểu sức khỏe và tiền sử của bạn.") },
+    { t: draft("Lần khám đầu tiên"), d: draft("Buổi hẹn 20 phút để bác sĩ tìm hiểu về bạn, tiền sử bệnh và thuốc bạn đang dùng.") },
   ],
   bringTitle: draft("Mang theo khi đến khám"),
   bring: [draft("Thẻ sức khỏe Ontario"), draft("Danh sách thuốc bạn đang dùng, hoặc mang theo hộp thuốc"), draft("Kết quả xét nghiệm hoặc giấy tờ y tế cũ, nếu có")],
@@ -249,6 +249,11 @@ export const viPain = {
   ],
   bandTitle: draft("Đau nhưng chưa có giấy giới thiệu?"),
   bandSub: draft("Đặt hẹn khám bác sĩ gia đình. Bác sĩ sẽ khám và giới thiệu bạn đến Trung tâm điều trị đau nếu phù hợp."),
+  // While new referrals are paused (content/pain-referrals.ts), matching the English closing band.
+  pausedCta: draft("Đặt hẹn khám bác sĩ gia đình"),
+  pausedBandTitle: draft("Cần chăm sóc cơn đau trong thời gian này?"),
+  pausedBandSub: draft("Trung tâm Điều trị Đau tạm ngưng nhận giấy giới thiệu mới cho đến khi có thông báo mới. Trong thời gian này, hãy đặt hẹn khám bác sĩ gia đình."),
+  pausedHome: draft("Hiện tạm ngưng nhận giấy giới thiệu mới."),
 };
 
 /** Medical Aesthetics in Vietnamese. Nurse-led consult, physician when needed; prices at the consult; draft. */

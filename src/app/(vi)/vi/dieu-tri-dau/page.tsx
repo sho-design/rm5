@@ -31,7 +31,7 @@ export default function ViPainPage() {
         page={c.eyebrow}
         title={c.h1}
         lead={c.lead}
-        cta={c.cta}
+        cta={painReferrals.open ? c.cta : c.pausedCta}
         ctaTo={assess}
         cta2={viChrome.orCall}
         cta2To={site.phoneHref}
@@ -74,7 +74,7 @@ export default function ViPainPage() {
       <Section>
         <ViFacts title={c.bringTitle} rows={c.bring} tint="var(--rm-sun-tint)" />
       </Section>
-      <CtaBand title={c.bandTitle} sub={c.bandSub} cta={c.cta} ctaTo={assess} callLine={false}>
+      <CtaBand title={painReferrals.open ? c.bandTitle : c.pausedBandTitle} sub={painReferrals.open ? c.bandSub : c.pausedBandSub} cta={painReferrals.open ? c.cta : c.pausedCta} ctaTo={assess} callLine={false}>
         <a href={site.phoneHref} className="text-[15px] font-semibold">
           {viChrome.orCall}
         </a>

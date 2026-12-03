@@ -6,11 +6,21 @@ For a one-page checklist grouped by who approves what, see `docs/launch-signoff.
 
 Approved copy is quoted through guards that fail the build if the source text changes, so only the strings below are unreviewed.
 
+## Vietnamese pages checked against English (December 2026)
+
+Every fact on the eight Vietnamese pages (`src/content/vi.ts`, `src/content/vi-programs.ts`) was compared with the English pages. Hours, phone and fax, iron prices and infusion days, physio and chiro prices (no HST), massage, women's health day, no same-day doctor visits, fasting before 10am, aesthetics prices at the consult, and the regimens and programs all match. Fixed to match the English:
+
+- New patients: the first visit was "một buổi hẹn dài hơn" (a longer appointment); English says a 20-minute first appointment to get to know you. Now "buổi hẹn 20 phút".
+- Medical Aesthetics, event plan: "khoảng 6 tuần nữa" is now "khoảng 8 tuần nữa", and the length "6 tuần điều trị, sau buổi tư vấn", as in English.
+- Pain Centre: with new referrals paused, the hero button, closing band and the Pain card on the Vietnamese home page now carry the same message as the English pages.
+
+All Vietnamese lines remain draft until the fluent clinician reviews them.
+
 ## Pain Centre referrals paused (December 2026)
 
 The clinic is not accepting new Pain Centre referrals until further notice. One switch, `painReferrals.open` in `src/content/pain-referrals.ts`, controls everything; set it to `true` to restore the pages as they were. While it is `false`:
 
-- A sunshine notice sits above the hero on the Pain Centre page, every Pain Centre sub-page and the Vietnamese page: "Our Pain Centre is not accepting new referrals until further notice." with "Patients already in our care keep their follow-up and procedure visits. For pain care in the meantime, our family doctors can see you." **Check the second line with the clinic**, and the Vietnamese version with the fluent clinician.
+- A sunshine notice sits above the hero on the Pain Centre page, every Pain Centre sub-page and the Vietnamese page: "Our Pain Centre is not accepting new referrals until further notice." with "Patients already in our care keep their follow-up and procedure visits. For pain care in the meantime, our family doctors can see you." Both English lines confirmed by the clinic (3 December 2026). The Vietnamese version still needs the fluent clinician.
 - "Send a referral" buttons and the hero's fax line are hidden. Family medicine assessment buttons no longer say they are the route to a Pain Centre referral.
 - Every "two to four weeks" wait promise (Pain FAQ, main FAQ, booking hint, For physicians step 3, the "Already referred?" note, the Vietnamese referral cards) is replaced or hidden.
 - For physicians: the Pain Centre card says "Not accepting new referrals until further notice." and the online referral form no longer offers Pain Centre.

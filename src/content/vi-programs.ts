@@ -102,9 +102,9 @@ const prog: Record<string, Omit<Program, "k" | "color">> = {
   },
   event: {
     t: draft("Chuẩn bị cho sự kiện"),
-    forWhom: draft("Đám cưới hoặc sự kiện khoảng 6 tuần nữa"),
+    forWhom: draft("Đám cưới hoặc sự kiện khoảng 8 tuần nữa"),
     steps: [draft("HydraFacial ở mốc 6 tuần"), draft("Thuốc giãn cơ ở mốc 3 đến 4 tuần"), draft("Glass facial trong tuần cuối; không laser trong 2 tuần cuối")],
-    length: draft("6 tuần"),
+    length: draft("6 tuần điều trị, sau buổi tư vấn"),
   },
   yearly: {
     t: draft("Lão hóa khỏe, cả năm"),

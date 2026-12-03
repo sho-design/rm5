@@ -8,10 +8,11 @@ import { bookFor } from "@/lib/routes";
  */
 export const painReferrals = {
   open: false,
-  notice: draft("Our Pain Centre is not accepting new referrals until further notice."),
-  sub: draft("Patients already in our care keep their follow-up and procedure visits. For pain care in the meantime, our family doctors can see you."),
+  // Confirmed by the clinic, 3 December 2026.
+  notice: "Our Pain Centre is not accepting new referrals until further notice.",
+  sub: "Patients already in our care keep their follow-up and procedure visits. For pain care in the meantime, our family doctors can see you.",
   /** Short line for cards and the referral page. */
-  short: draft("Not accepting new referrals until further notice."),
+  short: "Not accepting new referrals until further notice.",
   viNotice: draft("Trung tâm Điều trị Đau tạm ngưng nhận giấy giới thiệu mới cho đến khi có thông báo mới."),
   viSub: draft("Bệnh nhân đang được chúng tôi chăm sóc vẫn giữ các lần tái khám và thủ thuật. Trong thời gian này, bác sĩ gia đình của chúng tôi có thể khám cho bạn."),
   faqA: draft("Our Pain Centre is not accepting new referrals until further notice, so we cannot give a booking time for new referrals. Questions about a referral already sent? Call 905-709-3222."),

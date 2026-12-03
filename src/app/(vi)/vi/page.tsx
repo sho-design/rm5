@@ -1,9 +1,10 @@
+import { painReferrals } from "@/content/pain-referrals";
 import type { Metadata } from "next";
 import { CtaBand, Display, Eyebrow, Photo, Section, SmartLink, SubPageHero } from "@/components/ui";
 import { divisions, divisionDot } from "@/content/divisions";
 import { images } from "@/content/images";
 import { site } from "@/content/site";
-import { viChrome, viHome as c } from "@/content/vi";
+import { viChrome, viHome as c, viPain } from "@/content/vi";
 import { routes, viRoutes } from "@/lib/routes";
 import { langAlternates } from "@/lib/seo";
 
@@ -59,7 +60,7 @@ export default function ViHomePage() {
                     <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: divisionDot[d.label] ?? "var(--rm-ink)" }} />
                     {s.t}
                   </span>
-                  <span className="pretty text-[14px] leading-[1.55] text-secondary">{s.d}</span>
+                  <span className="pretty text-[14px] leading-[1.55] text-secondary">{s.k === "pain" && !painReferrals.open ? `${s.d} ${viPain.pausedHome}` : s.d}</span>
                   <span className="mt-auto pt-1 text-[14px] font-semibold text-link">{vi ? viChrome.seeMore : viChrome.seeMoreEn}</span>
                 </SmartLink>
               </li>
