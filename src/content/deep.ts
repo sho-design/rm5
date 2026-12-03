@@ -1,5 +1,6 @@
 import type { Benefit, ChooserOption, ChooserResult, DivisionKey, Fact, PathStep, QA } from "./types";
 import { bookFor } from "@/lib/routes";
+import { painAssessPage, painReferrals } from "./pain-referrals";
 import { draft } from "./review";
 import { rehabCompareQA } from "./rehab-compare";
 
@@ -209,7 +210,7 @@ export const deepDives: Record<DivisionKey, DeepDive> = {
         ],
         tags: ["Head", "OHIP"],
         cta: "Book a family medicine assessment",
-        ctaPage: `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral`,
+        ctaPage: painAssessPage,
         link: "Read the health note",
         linkPage: "/health-notes/headache-when-to-see",
       },
@@ -224,7 +225,7 @@ export const deepDives: Record<DivisionKey, DeepDive> = {
         ],
         tags: ["Back and neck", "OHIP"],
         cta: "Book a family medicine assessment",
-        ctaPage: `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral`,
+        ctaPage: painAssessPage,
         link: "Refer a patient",
         linkPage: "referrals",
       },
@@ -239,7 +240,7 @@ export const deepDives: Record<DivisionKey, DeepDive> = {
         ],
         tags: ["Joints", "OHIP"],
         cta: "Book a family medicine assessment",
-        ctaPage: `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral`,
+        ctaPage: painAssessPage,
         link: "Rehab and Recovery",
         linkPage: "rehab",
       },
@@ -254,7 +255,7 @@ export const deepDives: Record<DivisionKey, DeepDive> = {
         ],
         tags: ["Muscle", "OHIP"],
         cta: "Book a family medicine assessment",
-        ctaPage: `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral`,
+        ctaPage: painAssessPage,
         link: "Refer a patient",
         linkPage: "referrals",
       },
@@ -269,7 +270,7 @@ export const deepDives: Record<DivisionKey, DeepDive> = {
         ],
         tags: ["Nerve", "OHIP"],
         cta: "Book a family medicine assessment",
-        ctaPage: `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral`,
+        ctaPage: painAssessPage,
         link: "Preparing for a nerve block",
         linkPage: "notes",
       },
@@ -292,14 +293,14 @@ export const deepDives: Record<DivisionKey, DeepDive> = {
       { q: "Is it covered by OHIP?", a: "The assessment, nerve blocks, trigger point injections and joint injections are OHIP-covered when you are referred and have a valid health card. Private procedures are listed with their prices, and you are told the price before anything is booked." },
       { q: "Does a nerve block hurt?", a: "You feel the local anaesthetic, similar to dental freezing, then pressure. Most people describe the procedure as uncomfortable rather than painful, and it is usually over in minutes." },
       // A patient four weeks past referral found the "not heard back" answer only on the main FAQ (round 18).
-      { q: draft("My doctor sent a referral. What happens now?"), a: draft("We call you to book. Your first assessment is usually within two to four weeks of the referral arriving. Not heard from us after four weeks? Call 905-709-3222 and we check that your referral arrived.") },
+      { q: draft("My doctor sent a referral. What happens now?"), a: painReferrals.open ? draft("We call you to book. Your first assessment is usually within two to four weeks of the referral arriving. Not heard from us after four weeks? Call 905-709-3222 and we check that your referral arrived.") : painReferrals.faqA },
       { q: "How soon will I feel something?", a: "It varies by person and by procedure, and the physician will tell you what is typical for yours. Some people notice a change the same day; for others it takes longer, or the first procedure is diagnostic. Results vary from person to person." },
       { q: "Will I have to keep coming back?", a: "Some people need a short series; some need occasional repeat procedures; some need none after rehab. The physician sets the plan with you and reviews it at every visit. There is no automatic schedule." },
       { q: "Can I drive home?", a: "Usually yes after trigger point and most joint injections. After some nerve blocks the physician may ask you to have a ride. You are told at the time of booking." },
       { q: "Do you speak Vietnamese?", a: draft("Yes. Both physicians and several staff speak Vietnamese.") },
       { q: "What should I bring?", a: "Your health card, your referral if you have it, any imaging reports, and a list of medications and treatments you have tried." },
     ],
-    closing: "Have a family doctor? Ask them to fax a referral to 905-761-7306, email referrals@restorationmedical.ca or send it by Ocean eReferral. No family doctor? Book a family medicine assessment and we handle the referral inside the clinic. This page is general information, not medical advice. Results vary from person to person.",
+    closing: painReferrals.open ? "Have a family doctor? Ask them to fax a referral to 905-761-7306, email referrals@restorationmedical.ca or send it by Ocean eReferral. No family doctor? Book a family medicine assessment and we handle the referral inside the clinic. This page is general information, not medical advice. Results vary from person to person." : painReferrals.closing,
   },
 
   infusion: {

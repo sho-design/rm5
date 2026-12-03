@@ -1,4 +1,5 @@
 import { draft } from "./review";
+import { painReferrals } from "./pain-referrals";
 /** Services listed on the For physicians (referrals) page. */
 export interface RefService {
   title: string;
@@ -8,6 +9,8 @@ export interface RefService {
   items: string[];
   include: string;
   coverage: string;
+  /** Shown on the card when this service is not taking new referrals. */
+  paused?: string;
 }
 
 export interface RefStep {
@@ -31,6 +34,7 @@ export const refServices: RefService[] = [
     ],
     include: "Pain history and duration, relevant imaging reports, current medications, anticoagulant status.",
     coverage: "OHIP-insured consult and procedures. WSIB and MVA accepted.",
+    paused: painReferrals.open ? undefined : painReferrals.short,
   },
   {
     title: "Iron infusion",
@@ -65,7 +69,7 @@ export const refServices: RefService[] = [
 export const refSteps: RefStep[] = [
   { n: "1", t: "Send the referral", d: "Fax, secure email, Ocean or OTN. Include the items listed for that service." },
   { n: "2", t: "We confirm receipt", d: "You receive a fax acknowledgement within 2 business days." },
-  { n: "3", t: "We book your patient", d: `Our team contacts the patient directly in English or Vietnamese and sends you the appointment date. ${draft("New Pain Centre assessments are usually within two to four weeks of the referral.")}` },
+  { n: "3", t: "We book your patient", d: `Our team contacts the patient directly in English or Vietnamese and sends you the appointment date.${painReferrals.open ? " " + draft("New Pain Centre assessments are usually within two to four weeks of the referral.") : ""}` },
   { n: "4", t: "You receive the report", d: "A consult note after the first visit and a procedure or progress note after each treatment." },
 ];
 

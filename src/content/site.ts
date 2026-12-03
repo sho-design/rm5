@@ -1,3 +1,4 @@
+import { painReferrals } from "./pain-referrals";
 import { draft } from "./review";
 import type { Announcement, HeroSlide, Location } from "./types";
 import { images } from "./images";
@@ -151,6 +152,8 @@ export const heroSlides: HeroSlide[] = [
 ];
 
 export const announcements: Announcement[] = [
+  // Shown first while new Pain Centre referrals are paused (content/pain-referrals.ts).
+  ...(painReferrals.open ? [] : [{ text: painReferrals.short.replace(/^Not/, "Pain Centre: not"), page: "pain" as const }]),
   { text: draft("The Maple list is open"), page: "/about/contact#maple-waitlist" },
   { text: "Dr. Joseph Truong has joined Family Medicine", page: "team" },
   { text: draft("Flu shots are available now"), page: "vaccines" },

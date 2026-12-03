@@ -22,7 +22,7 @@ export default function ForPhysiciansPage() {
       <ReferralsHero />
       <ReferralServices services={refServices} />
       <ReferralProcess steps={refSteps} />
-      <ReferralForm services={refServices.map((r) => r.title)} />
+      <ReferralForm services={refServices.filter((r) => !r.paused).map((r) => r.title)} />
       <ReferralBand />
     </>
   );

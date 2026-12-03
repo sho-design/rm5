@@ -187,7 +187,7 @@ const painBand: Topic["band"] = {
   cta: PD.cta ?? "",
   ctaTo: PD.ctaPage ?? bookFor("family"),
   cta2: PD.cta2,
-  cta2To: "referrals",
+  cta2To: PD.cta2 ? "referrals" : undefined,
 };
 const painRedFlag = approved(
   P.chooser.intro,
@@ -198,7 +198,7 @@ const painHero = {
   cta: PD.cta ?? "",
   ctaTo: PD.ctaPage ?? bookFor("family"),
   cta2: PD.cta2,
-  cta2To: "referrals",
+  cta2To: PD.cta2 ? "referrals" : undefined,
   coverage: approved(PD.eyebrow ?? "", "OHIP-covered with a referral."),
 };
 

@@ -1,3 +1,4 @@
+import { painReferrals } from "./pain-referrals";
 import type { FaqItem } from "./types";
 import { draft } from "./review";
 
@@ -215,7 +216,7 @@ export const faqItems: FaqItem[] = [
     category: "Pain Centre",
     q: "How long is the wait?",
     // A referred patient two weeks in found no "what if nobody calls" and only a doctors' link here.
-    a: draft("New assessments are usually within two to four weeks of referral. Urgent cases flagged by your doctor are seen sooner. Not heard from us after four weeks? Call 905-709-3222 and we check that your referral arrived."),
+    a: painReferrals.open ? draft("New assessments are usually within two to four weeks of referral. Urgent cases flagged by your doctor are seen sooner. Not heard from us after four weeks? Call 905-709-3222 and we check that your referral arrived.") : painReferrals.faqA,
   },
   {
     category: "Infusion",

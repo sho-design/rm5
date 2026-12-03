@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PainNotice } from "@/components/pages/division/PainNotice";
+import { painReferrals } from "@/content/pain-referrals";
 import { CtaBand, Display, Section, SubPageHero } from "@/components/ui";
 import { ViFacts, ViSteps } from "@/components/vi/ViBits";
 import { divisions } from "@/content/divisions";
@@ -19,9 +21,10 @@ export const metadata: Metadata = {
  * patients wait for our call; anyone without a referral starts with our family doctors. Never "self-referral".
  */
 export default function ViPainPage() {
-  const assess = `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral&lang=vi`;
+  const assess = painReferrals.open ? `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral&lang=vi` : `${bookFor("family", "concern")}&lang=vi`;
   return (
     <>
+      <PainNotice lang="vi" />
       <SubPageHero
         crumb="Trang chủ"
         crumbTo={viRoutes.home}
@@ -39,6 +42,8 @@ export default function ViPainPage() {
         imgAlt={c.imgAlt}
         pills={c.pills}
       />
+      {/* While new referrals are paused, the notice (above the hero) replaces the two referral cards (their wait time no longer holds). */}
+      {painReferrals.open ? (
       <Section className="grid grid-cols-1 gap-card md:grid-cols-2">
         <div className="flex flex-col gap-2 rounded-block rm-ink-surface bg-ink p-6 text-white md:p-8">
           <span className="font-display text-[28px] leading-tight tracking-[-.02em]">{c.referredTitle}</span>
@@ -52,6 +57,7 @@ export default function ViPainPage() {
           </a>
         </div>
       </Section>
+      ) : null}
       <Section className="flex flex-col gap-6">
         <Display size="sm">{c.procTitle}</Display>
         <ul className="grid grid-cols-1 gap-card sm:grid-cols-2 lg:grid-cols-4">

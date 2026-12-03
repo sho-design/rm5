@@ -15,6 +15,8 @@ import { DeepDiveChooser } from "./DeepDiveChooser";
 import { ConcernPath } from "@/components/pages/infusion/extra/concern/ConcernPath";
 import { Offer } from "./Offer";
 import { SubNav } from "./SubNav";
+import { PainNotice } from "./PainNotice";
+import { painReferrals } from "@/content/pain-referrals";
 
 /** Title and description for a division page from its H1 and lead. */
 export function divisionMetadata(k: NavKey): Metadata {
@@ -34,7 +36,8 @@ export function DivisionPage({ k }: { k: NavKey }) {
   const d = divisions[k];
   const isInfusion = k === "infusion";
   const isAbout = k === "about";
-  const painHelper = k === "pain" ? `Referrals by fax ${site.fax} or Ocean eReferral. Questions: ${site.phone}.` : undefined;
+  // While new Pain Centre referrals are paused, the hero does not invite them; the notice below says why.
+  const painHelper = k === "pain" && painReferrals.open ? `Referrals by fax ${site.fax} or Ocean eReferral. Questions: ${site.phone}.` : undefined;
 
   return (
     <>
@@ -68,6 +71,8 @@ export function DivisionPage({ k }: { k: NavKey }) {
         </>
       ) : (
         <>
+          {/* Above the photo so it is on the first screen (Dec 2026). */}
+          {k === "pain" ? <PainNotice /> : null}
           <Hero
             img={d.img}
             alt={d.label}

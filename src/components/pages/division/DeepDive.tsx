@@ -6,6 +6,7 @@ import type { Division, DivisionKey } from "@/content/types";
 import { bookFor, routes } from "@/lib/routes";
 import { SmartLink } from "@/components/ui";
 import { draft } from "@/content/review";
+import { painReferrals } from "@/content/pain-referrals";
 
 const painReferredNote = draft(
   "Already referred? There is no need to book. We call you to book, and your first assessment is usually within two to four weeks of the referral arriving. Not heard from us after four weeks? Call 905-709-3222.",
@@ -64,7 +65,7 @@ export function DeepDive({ k, division, dive }: { k: DivisionKey; division: Divi
       )}
       {/* Aesthetics (Dec 2026): the ladder and the six-family menu preview repeated the service cards and the picker,
           so the page goes from services to why us, the path, the FAQ and booking. The full menu has the families. */}
-      {k === "pain" ? (
+      {k === "pain" && painReferrals.open ? (
         <Section tight>
           {/* A referred 77-year-old found "no need to book" only inside the booking form (round 20). */}
           <p className="pretty max-w-[720px] rounded-card bg-[color:var(--div-pain)] p-5 text-[16px] leading-[1.55] md:p-6">{painReferredNote}</p>

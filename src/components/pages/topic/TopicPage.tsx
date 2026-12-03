@@ -8,6 +8,7 @@ import { OceanHandoff } from "@/components/pages/book/OceanHandoff";
 import { oceanRenewalUrl } from "@/lib/ocean";
 import { Ladder } from "@/components/pages/division/Ladder";
 import { RelatedLinks } from "./RelatedLinks";
+import { PainNotice } from "@/components/pages/division/PainNotice";
 import { aestheticsLadder, rehabCoverage } from "@/content/deep";
 import { divisionAccent, divisionTint, divisions, tints } from "@/content/divisions";
 import type { Topic } from "@/content/topics";
@@ -50,6 +51,7 @@ export function TopicPage({ t }: { t: Topic }) {
           [t.page, href(t.key)],
         ])}
       />
+      {t.division === "pain" ? <PainNotice /> : null}
       <SubPageHero
         crumb={d.label}
         crumbTo={t.division}

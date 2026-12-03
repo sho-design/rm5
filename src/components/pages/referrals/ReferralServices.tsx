@@ -8,6 +8,11 @@ function ServiceCard({ r }: { r: RefService }) {
         <h3 className="display-tight text-[24px] leading-[1.05] tracking-[-.02em]">{r.title}</h3>
         <span className="shrink-0 whitespace-nowrap rounded-chip bg-white px-2.5 py-[5px] text-[13px] font-semibold">{r.lead}</span>
       </div>
+      {r.paused ? (
+        <p role="note" className="rounded-row bg-[color:var(--status-warning-bg)] px-3.5 py-2.5 text-[14px] font-semibold leading-[1.4] text-primary">
+          {r.paused}
+        </p>
+      ) : null}
       <p className="text-[14px] leading-[1.5] text-muted">{r.p}</p>
       <ul className="flex flex-col gap-1.5 border-t border-ink/8 pt-1.5 text-[14px] leading-[1.4]">
         {r.items.map((it) => (

@@ -6,6 +6,17 @@ For a one-page checklist grouped by who approves what, see `docs/launch-signoff.
 
 Approved copy is quoted through guards that fail the build if the source text changes, so only the strings below are unreviewed.
 
+## Pain Centre referrals paused (December 2026)
+
+The clinic is not accepting new Pain Centre referrals until further notice. One switch, `painReferrals.open` in `src/content/pain-referrals.ts`, controls everything; set it to `true` to restore the pages as they were. While it is `false`:
+
+- A sunshine notice sits above the hero on the Pain Centre page, every Pain Centre sub-page and the Vietnamese page: "Our Pain Centre is not accepting new referrals until further notice." with "Patients already in our care keep their follow-up and procedure visits. For pain care in the meantime, our family doctors can see you." **Check the second line with the clinic**, and the Vietnamese version with the fluent clinician.
+- "Send a referral" buttons and the hero's fax line are hidden. Family medicine assessment buttons no longer say they are the route to a Pain Centre referral.
+- Every "two to four weeks" wait promise (Pain FAQ, main FAQ, booking hint, For physicians step 3, the "Already referred?" note, the Vietnamese referral cards) is replaced or hidden.
+- For physicians: the Pain Centre card says "Not accepting new referrals until further notice." and the online referral form no longer offers Pain Centre.
+- The home page announcements lead with "Pain Centre: not accepting new referrals until further notice."
+- Follow-up and procedure visits for existing patients stay bookable.
+
 ## Infusion Therapy main page (December 2026)
 
 Order: hero, "Pick what brings you in" (the concern route, already on the page), the three doors (drips, Injection Bar, iron), "Why a physician-led clinic", the visit-length line, FAQ, booking. Removed the navy "Drips, shots, ingredients and pricing." block: its drips and shots cards repeated the doors and its "Book a consult" repeated the hero. Its two other cards ("Know what is in the bag", "Prices and memberships") now sit as a row of links under the doors, same wording.

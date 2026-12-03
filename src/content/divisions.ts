@@ -2,6 +2,7 @@ import type { Division, DivisionKey, NavKey } from "./types";
 import { images } from "./images";
 import { bookFor } from "@/lib/routes";
 import { draft } from "./review";
+import { painAssessPage, painReferrals } from "./pain-referrals";
 
 /** Tint cycle used across the prototype for cards in a row. */
 export const tints = ["#EEF5FC", "#FFF3C4", "#E6F4EA", "#FDE8E4", "#EEE9FA"] as const;
@@ -117,9 +118,10 @@ export const divisions: Record<NavKey, Division> = {
       "Nerve blocks, trigger point and joint injections performed by a physician, with family medicine and rehab in the same building. With a physician referral and a valid Ontario health card, the assessment and OHIP-listed injections cost you nothing. No family doctor? Our family medicine team can assess you and refer you within the same clinic.",
     cta: "Book a family medicine assessment",
     // The reason travels to the booking, so the review and confirmation say this is the route to a Pain Centre referral.
-    ctaPage: `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral`,
-    cta2: "Send a referral",
-    cta2Page: "/for-physicians#refer",
+    ctaPage: painAssessPage,
+    // Hidden while the Pain Centre is not taking new referrals (content/pain-referrals.ts).
+    cta2: painReferrals.open ? "Send a referral" : undefined,
+    cta2Page: painReferrals.open ? "/for-physicians#refer" : undefined,
     footCta: "Start with a referral or an assessment.",
     explore: [
       { label: "All Pain Centre", page: "pain" },
@@ -131,7 +133,7 @@ export const divisions: Record<NavKey, Division> = {
       { label: "Refer a patient", page: "referrals" },
     ],
     book: [
-      { label: "Book a family medicine assessment", page: `${bookFor("family", "concern")}&reason=Pain%20Centre%20referral` },
+      { label: "Book a family medicine assessment", page: painAssessPage },
       { label: "Referral from your doctor", page: "pain#first-visit" },
       { label: "Follow-up visit", page: bookFor("pain", "followup") },
       { label: "Procedure visit", page: bookFor("pain", "procedure") },

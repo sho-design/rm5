@@ -1,3 +1,4 @@
+import { painReferrals } from "./pain-referrals";
 import type { DivisionKey } from "./types";
 import { draft } from "./review";
 import { bookingCopy, bookingCoverage } from "./booking";
@@ -187,7 +188,7 @@ const services: Record<DivisionKey, Omit<BookingService, "key" | "label">> = {
         coverage: painCoverage,
         bring: [faqA("pain", "What should I bring?")],
         // One message, matching the first-visit page: a referred patient waits for our call (round 27, Gloria).
-        hint: { text: draft("Already referred? There is no need to book. Your doctor sends the referral and we call you, usually within two to four weeks of it arriving. Not heard from us after four weeks? Call 905-709-3222 and we check that it arrived. No referral yet? Book a family medicine assessment first.") },
+        hint: { text: painReferrals.open ? draft("Already referred? There is no need to book. Your doctor sends the referral and we call you, usually within two to four weeks of it arriving. Not heard from us after four weeks? Call 905-709-3222 and we check that it arrived. No referral yet? Book a family medicine assessment first.") : `${painReferrals.notice} ${painReferrals.sub}` },
       },
       { key: "followup", label: menuLabel("pain", "Follow-up visit"), coverage: painCoverage, bring: [faqA("pain", "What should I bring?")], existing: true, noServiceNote: true },
       { key: "procedure", label: menuLabel("pain", "Procedure visit"), coverage: painCoverage, bring: [faqA("pain", "What should I bring?")], existing: true, noServiceNote: true },
