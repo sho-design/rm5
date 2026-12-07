@@ -283,13 +283,13 @@ export const deepDives: Record<DivisionKey, DeepDive> = {
     ],
     pathTitle: "What happens at a first visit.",
     path: [
-      { n: "1", time: "Before you come", t: "Referral", d: "Your family physician sends a referral by fax or Ocean eReferral. We call you to book. Bring your health card, imaging reports and a list of what you have tried." },
+      { n: "1", time: "Before you come", t: "Referral", d: painReferrals.open ? "Your family physician sends a referral by fax or Ocean eReferral. We call you to book. Bring your health card, imaging reports and a list of what you have tried." : painReferrals.pathStep },
       { n: "2", time: "Visit 1", t: "Assessment", d: "History, examination and a review of your imaging. You describe what the pain stops you doing. That becomes the goal in your written plan." },
       { n: "3", time: "Same day or booked", t: "Procedure", d: "A nurse prepares the room. The physician performs the injection, usually in under 20 minutes. Most people drive themselves home." },
       { n: "4", time: "Follow-up", t: "Review", d: "The physician reviews how you responded and adjusts the plan. Your family physician receives a report after every visit." },
     ],
     faq: [
-      { q: "Do I need a referral?", a: "For OHIP-covered care, yes. Any Ontario physician can refer you. If you do not have one, book a family medicine assessment here and our physician can refer you internally." },
+      { q: "Do I need a referral?", a: painReferrals.open ? "For OHIP-covered care, yes. Any Ontario physician can refer you. If you do not have one, book a family medicine assessment here and our physician can refer you internally." : painReferrals.referralQA },
       { q: "Is it covered by OHIP?", a: "The assessment, nerve blocks, trigger point injections and joint injections are OHIP-covered when you are referred and have a valid health card. Private procedures are listed with their prices, and you are told the price before anything is booked." },
       { q: "Does a nerve block hurt?", a: "You feel the local anaesthetic, similar to dental freezing, then pressure. Most people describe the procedure as uncomfortable rather than painful, and it is usually over in minutes." },
       // A patient four weeks past referral found the "not heard back" answer only on the main FAQ (round 18).

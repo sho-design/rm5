@@ -216,7 +216,7 @@ export function DripBrowser({ drips }: { drips: Drip[] }) {
         <Choice options={bc.views} value={view} onChange={setView} ariaLabel={bc.viewLabel} className="w-full shrink-0 lg:w-[380px]" />
       </div>
       <div className="flex items-end justify-between gap-4">
-        <span className="text-[18px] font-semibold">{infusionCopy.drips.signature}</span>
+        <span className="text-[18px] font-semibold">{family === "all" ? infusionCopy.drips.signature : `${family} drips`}</span>
         <span className="text-[14px] text-muted" aria-live="polite">
           {infusionCopy.drips.count(shown.length)}
         </span>

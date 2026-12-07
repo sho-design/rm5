@@ -1,3 +1,4 @@
+import { painReferrals } from "@/content/pain-referrals";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { refServices, refSteps, referralsPage } from "@/content/referrals";
@@ -22,7 +23,7 @@ export default function ForPhysiciansPage() {
       <ReferralsHero />
       <ReferralServices services={refServices} />
       <ReferralProcess steps={refSteps} />
-      <ReferralForm services={refServices.filter((r) => !r.paused).map((r) => r.title)} />
+      <ReferralForm services={refServices.filter((r) => !r.paused).map((r) => r.title)} serviceHint={painReferrals.open ? undefined : painReferrals.formHint} />
       <ReferralBand />
     </>
   );

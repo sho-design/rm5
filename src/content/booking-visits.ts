@@ -3,7 +3,7 @@ import type { DivisionKey } from "./types";
 import { draft } from "./review";
 import { bookingCopy, bookingCoverage } from "./booking";
 import { deepDives, rehabCoverage } from "./deep";
-import { divisionOrder, divisions } from "./divisions";
+import { divisionOrder, divisions, painBlurbApproved } from "./divisions";
 import { ironSteps } from "./iron";
 import { kidsCopy } from "./kids";
 import { infusionCopy } from "./infusion-site";
@@ -133,7 +133,7 @@ const selfPayFacts = rehabCoverage.find((o) => o.label === "Paying myself")?.fac
 const noHst = (v: string) => v.replace(/, no HST$/, "");
 const physioChiroSelfPay = draft(`Self-pay: ${noHst(fact(selfPayFacts, "Physio or chiro assessment"))} for an assessment, ${noHst(fact(selfPayFacts, "Physio or chiro treatment"))} per treatment, no HST`);
 const massageSelfPay = draft(`Self-pay: massage ${fact(selfPayFacts, "Massage therapy").toLowerCase()}`);
-const painBlurb = divisions.pain.blurb ?? "";
+const painBlurb = painBlurbApproved;
 
 const services: Record<DivisionKey, Omit<BookingService, "key" | "label">> = {
   family: {
@@ -176,22 +176,23 @@ const services: Record<DivisionKey, Omit<BookingService, "key" | "label">> = {
   pain: {
     coverage: bookingCoverage[label("pain")],
     note: {
-      text: `${approved(painBlurb, "With a physician referral and a valid Ontario health card, the assessment and OHIP-listed injections cost you nothing.")} ${approved(painBlurb, "No family doctor? Our family medicine team can assess you and refer you within the same clinic.")}`,
+      text: painReferrals.open ? `${approved(painBlurb, "With a physician referral and a valid Ontario health card, the assessment and OHIP-listed injections cost you nothing.")} ${approved(painBlurb, "No family doctor? Our family medicine team can assess you and refer you within the same clinic.")}` : `${painReferrals.notice} ${painReferrals.sub}`,
       action: approved(divisions.pain.cta ?? "", "Book a family medicine assessment"),
       switchTo: { service: "family", visit: "concern" },
     },
+    // Round 34: while new referrals are paused, the first-visit option is gone and existing patients see the notice.
     visits: [
       // A patient booked this before any referral existed (the page says we call you once it arrives).
-      {
+      ...(painReferrals.open ? [{
         key: "referral",
         label: draft("First visit with a referral"),
         coverage: painCoverage,
         bring: [faqA("pain", "What should I bring?")],
         // One message, matching the first-visit page: a referred patient waits for our call (round 27, Gloria).
         hint: { text: painReferrals.open ? draft("Already referred? There is no need to book. Your doctor sends the referral and we call you, usually within two to four weeks of it arriving. Not heard from us after four weeks? Call 905-709-3222 and we check that it arrived. No referral yet? Book a family medicine assessment first.") : `${painReferrals.notice} ${painReferrals.sub}` },
-      },
-      { key: "followup", label: menuLabel("pain", "Follow-up visit"), coverage: painCoverage, bring: [faqA("pain", "What should I bring?")], existing: true, noServiceNote: true },
-      { key: "procedure", label: menuLabel("pain", "Procedure visit"), coverage: painCoverage, bring: [faqA("pain", "What should I bring?")], existing: true, noServiceNote: true },
+      }] : []),
+      { key: "followup", label: menuLabel("pain", "Follow-up visit"), coverage: painCoverage, bring: [faqA("pain", "What should I bring?")], existing: true, noServiceNote: painReferrals.open },
+      { key: "procedure", label: menuLabel("pain", "Procedure visit"), coverage: painCoverage, bring: [faqA("pain", "What should I bring?")], existing: true, noServiceNote: painReferrals.open },
     ],
   },
   infusion: {
@@ -204,7 +205,9 @@ const services: Record<DivisionKey, Omit<BookingService, "key" | "label">> = {
         coverage: draft("Assessment and bloodwork OHIP-insured"),
         bring: [healthCard, approved(ironSteps[0].d, "If you already have recent results, bring them and skip the wait.")],
       },
-      { key: "drip", sameDay: true, label: draft("An IV drip"), coverage: uninsured, bring: [faqA("infusion", "How do I prepare?")], hint: { text: infusionCopy.drip.unwell } },
+      { key: "drip",
+        // A drip is about an hour, so the last start leaves an hour before closing (round 34: 3:40pm was offered on a 4pm day).
+        mins: 60, sameDay: true, label: draft("An IV drip"), coverage: uninsured, bring: [faqA("infusion", "How do I prepare?")], hint: { text: infusionCopy.drip.unwell } },
       { key: "shot", sameDay: true, label: draft("A shot from the Injection Bar"), coverage: uninsured, bring: [draft("Wear a top with sleeves that roll up.")], hint: { text: infusionCopy.drip.shotsUnwell } },
     ],
   },

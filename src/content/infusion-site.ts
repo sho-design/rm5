@@ -68,6 +68,12 @@ export interface Drip {
 // menu (clinic drip sheet, November 2026) and redirect. Pregnancy Care was removed (a pregnant patient needing fluids sees a doctor,
 // round 18) and now redirects to pregnancy care. Beauty Elixir was removed (it overlapped Radiance and
 // made a beauty claim); Metabolic now shows only on the metabolic program page. Old addresses redirect.
+/** "Seven", from the number of signature drips, for sentences that name the count. */
+export function dripCountWord(): string {
+  const w = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+  return w[signatureDrips.length] ?? String(signatureDrips.length);
+}
+
 export const signatureDrips: Drip[] = [
   { slug: "hydration", was: "Foundation", t: draft("Hydration drip"), f: "Hydration", d: draft("Fluids and electrolytes."), ev: "Established",
     detail: {
@@ -290,7 +296,7 @@ export const infusionCopy = {
     lead: draft("Drips are grouped by what is in them. Pick a group to narrow the list, or browse everything."),
     all: "All families",
     signature: draft("All drips"),
-    count: (n: number) => `${n} drips, about an hour in the chair`,
+    count: (n: number) => `${n} ${n === 1 ? "drip" : "drips"}, about an hour in the chair`,
     shotsTitle: "Shots: The Injection Bar",
     shotsSub: "10 shots, about 10 minutes",
     buildTitle: "Build your own",
@@ -544,7 +550,8 @@ export const infusionDoors = [
     kind: draft("Wellness, elective"),
     t: draft("Drips"),
     time: draft("About an hour"),
-    d: draft("Nine drips, grouped by what is in them. Mixed by your nurse at the visit, after screening."),
+    // Round 34: it said "Nine" while the menu lists seven; the number now follows the list.
+    d: draft(`${dripCountWord()} drips, grouped by what is in them. Mixed by your nurse at the visit, after screening.`),
     cta: draft("Find your drip"),
     to: "drips",
   },

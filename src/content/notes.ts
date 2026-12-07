@@ -1,3 +1,5 @@
+import { bookFor } from "@/lib/routes";
+import { painReferrals } from "./pain-referrals";
 import type { HealthNote } from "./types";
 import { images } from "./images";
 import { draft } from "./review";
@@ -119,9 +121,9 @@ export const healthNotes: HealthNote[] = [
     date: "Jul 2026",
     readMinutes: 2,
     img: images.notes["nerve-block-prep"],
-    ctaTitle: "Referred for a nerve block?",
-    ctaSub: "Send us the referral and we will call to book.",
-    ctaPage: "pain",
+    ctaTitle: painReferrals.open ? "Referred for a nerve block?" : painReferrals.noteTitle,
+    ctaSub: painReferrals.open ? "Send us the referral and we will call to book." : painReferrals.noteSub,
+    ctaPage: painReferrals.open ? "pain" : bookFor("pain", "procedure"),
     body: [
       {
         type: "p",

@@ -1,6 +1,8 @@
 import type { LinkTarget } from "./types";
 import { bookFor } from "@/lib/routes";
 import { draft } from "./review";
+import { dripCountWord } from "./infusion-site";
+import { painAssessPage, painReferrals } from "./pain-referrals";
 
 export interface CarePathStep {
   svc: string;
@@ -87,7 +89,9 @@ export const carePaths: CarePath[] = [
       { svc: "Family Medicine", time: "Week 6", t: "Recheck", d: "Repeat bloodwork shows the response. Your plan adjusts.", page: "family#your-year", link: "Your year" },
     ],
   },
-  {
+  // While new Pain Centre referrals are paused, the back pain path starts and ends with a family doctor (round 34).
+  painReferrals.open
+    ? {
     label: "Back or neck pain",
     outcome: "Injection and rehab happen in the same building, in the same week, sharing one chart.",
     cta: "Book an assessment",
@@ -98,7 +102,18 @@ export const carePaths: CarePath[] = [
       { svc: "Rehab & Recovery", time: "Week 2 to 6", t: "Rehab program", d: "Physio and strength work while the pain is calmer.", page: "rehab", link: "Rehab & Recovery" },
       { svc: "Pain Centre", time: "Week 6", t: "Review", d: "Pain diary, function check, next step or discharge.", page: "pain", link: "Your path" },
     ],
-  },
+  }
+    : {
+        label: "Back or neck pain",
+        outcome: draft("A doctor visit first, with rehab in the same building, sharing one chart."),
+        cta: "Book a family medicine assessment",
+        page: painAssessPage,
+        steps: [
+          { svc: "Family Medicine", time: "Week 1", t: draft("Doctor visit"), d: draft("History, examination and a plan for your pain."), page: painAssessPage, link: "Book" },
+          { svc: "Rehab & Recovery", time: "Week 1 to 6", t: "Rehab program", d: "Physio and strength work while the pain is calmer.", page: "rehab", link: "Rehab & Recovery" },
+          { svc: "Family Medicine", time: "Week 6", t: "Review", d: draft("How you are doing, and the next step."), page: "family", link: "Family Medicine" },
+        ],
+      },
   {
     label: "After a car accident",
     outcome: "You focus on recovering. We handle the OCF forms, the insurer and the reports.",
@@ -188,9 +203,9 @@ export const seasons: Season[] = [
     months: [11, 0, 1],
     eyebrow: "This winter",
     title: "Keep moving through the cold months.",
-    p: "Joint and back pain often flares in winter. Rehab, physician-led pain care and iron checks are all available under one roof.",
+    p: painReferrals.open ? "Joint and back pain often flares in winter. Rehab, physician-led pain care and iron checks are all available under one roof." : draft("Joint and back pain often flares in winter. Rehab, family doctors and iron checks are all available under one roof."),
     cta: "Book a visit",
-    page: "pain",
+    page: painReferrals.open ? "pain" : "book",
     bg: "#EEF5FC",
   },
   {
@@ -247,7 +262,7 @@ export const infusionLinks: InfusionLink[] = [
   {
     k: "Signature drips",
     c: "#7FC8A9",
-    t: draft("Nine drips, one standard"),
+    t: draft(`${dripCountWord()} drips, one standard`),
     d: draft("Hydration, Myers’ cocktail, multivitamin and NAD+ drips, and more, each physician-reviewed."),
     cta: "Browse drips",
     href: "drips",
@@ -266,7 +281,8 @@ export const infusionLinks: InfusionLink[] = [
     t: "Know what is in the bag",
     d: draft("What each ingredient is for, and where the evidence is still developing."),
     cta: draft("What is in each drip"),
-    href: "honest#ingredients",
+    // Round 34: it opened on the ingredient library, past the per-drip section it describes.
+    href: "honest#whats-in-the-bag",
   },
   {
     k: "Pricing",

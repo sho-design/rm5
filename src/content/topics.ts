@@ -13,6 +13,7 @@
  * review, are wrapped in `draft()`. They are listed in docs/content-review.md
  * and need clinic approval before launch (RM-HB-COMMS).
  */
+import { painReferrals } from "./pain-referrals";
 import type { PageKey } from "@/lib/routes";
 import { bookFor } from "@/lib/routes";
 import { rehabCompareQA } from "./rehab-compare";
@@ -187,7 +188,7 @@ const painBand: Topic["band"] = {
   cta: PD.cta ?? "",
   ctaTo: PD.ctaPage ?? bookFor("family"),
   cta2: PD.cta2,
-  cta2To: PD.cta2 ? "referrals" : undefined,
+  cta2To: PD.cta2Page,
 };
 const painRedFlag = approved(
   P.chooser.intro,
@@ -198,7 +199,7 @@ const painHero = {
   cta: PD.cta ?? "",
   ctaTo: PD.ctaPage ?? bookFor("family"),
   cta2: PD.cta2,
-  cta2To: PD.cta2 ? "referrals" : undefined,
+  cta2To: PD.cta2Page,
   coverage: approved(PD.eyebrow ?? "", "OHIP-covered with a referral."),
 };
 
@@ -1052,7 +1053,8 @@ export const billingTopic: Topic = {
         },
         {
           t: PD.label,
-          d: P.benefits[1]?.d ?? "",
+          // Round 34: the fees page said "cost you nothing" with no word of the referral pause.
+          d: painReferrals.open ? P.benefits[1]?.d ?? "" : `${painReferrals.notice} ${P.benefits[1]?.d ?? ""}`,
           link: PD.label,
           page: "pain#ohip",
         },

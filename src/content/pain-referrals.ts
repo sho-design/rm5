@@ -16,6 +16,16 @@ export const painReferrals = {
   viNotice: draft("Trung tâm Điều trị Đau tạm ngưng nhận giấy giới thiệu mới cho đến khi có thông báo mới."),
   viSub: draft("Bệnh nhân đang được chúng tôi chăm sóc vẫn giữ các lần tái khám và thủ thuật. Trong thời gian này, bác sĩ gia đình của chúng tôi có thể khám cho bạn."),
   faqA: draft("Our Pain Centre is not accepting new referrals until further notice, so we cannot give a booking time for new referrals. Questions about a referral already sent? Call 905-709-3222."),
+  // Round 34: the rest of the Pain Centre pages still invited referrals while the banner said they were paused.
+  blurbEnd: draft("No family doctor? Our family medicine team can see you for pain care in the meantime."),
+  footCta: draft("Need pain care in the meantime?"),
+  existingCta: draft("Book a follow-up or procedure visit"),
+  referralQA: draft("For OHIP-covered care, yes, but our Pain Centre is not accepting new referrals until further notice. For pain care in the meantime, book a family medicine assessment."),
+  pathStep: draft("Our Pain Centre is not accepting new referrals until further notice. Patients already in our care book follow-up and procedure visits online or by phone."),
+  noteTitle: draft("Already a Pain Centre patient?"),
+  noteSub: draft("Book your procedure visit online. Our Pain Centre is not accepting new referrals until further notice."),
+  formHint: draft("Pain Centre is not accepting new referrals until further notice. About a referral already sent, call 905-709-3222."),
+  viPathStep: draft("Trung tâm Điều trị Đau tạm ngưng nhận giấy giới thiệu mới. Bệnh nhân đang được chăm sóc đặt hẹn tái khám và thủ thuật trực tuyến hoặc qua điện thoại."),
   closing: draft("Our Pain Centre is not accepting new referrals until further notice. For pain care in the meantime, book a family medicine assessment. This page is general information, not medical advice. Results vary from person to person."),
 };
 

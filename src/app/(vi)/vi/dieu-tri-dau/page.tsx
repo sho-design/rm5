@@ -70,7 +70,7 @@ export default function ViPainPage() {
         </ul>
         <p className="pretty text-[14px] leading-[1.55] text-muted">{c.procNote}</p>
       </Section>
-      <ViSteps title={c.stepsTitle} steps={c.steps} />
+      <ViSteps title={c.stepsTitle} steps={painReferrals.open ? c.steps : c.steps.map((st, i) => (i === 0 ? { ...st, d: painReferrals.viPathStep } : st))} />
       <Section>
         <ViFacts title={c.bringTitle} rows={c.bring} tint="var(--rm-sun-tint)" />
       </Section>

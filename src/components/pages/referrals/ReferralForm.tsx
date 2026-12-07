@@ -19,7 +19,7 @@ type Status = "form" | "sending" | "done" | "error";
  * uncontrolled so typing before the page finishes loading is kept; errors
  * show inline and a failed send keeps the form filled in.
  */
-export function ReferralForm({ services }: { services: string[] }) {
+export function ReferralForm({ services, serviceHint }: { services: string[]; serviceHint?: string }) {
   const f = referralsPage.form;
   const [status, setStatus] = useState<Status>("form");
   const [errors, setErrors] = useState<FormErrors>({});
@@ -113,7 +113,7 @@ export function ReferralForm({ services }: { services: string[] }) {
                 <FieldError id="ref-dob" error={errors["ref-dob"]} />
               </Field>
             </div>
-            <Field label={f.fields.service} htmlFor="ref-service" required>
+            <Field label={f.fields.service} htmlFor="ref-service" required hint={serviceHint}>
               <Select id="ref-service" name="service" data-error={referralExtraCopy.serviceError} defaultValue="" required {...ep("ref-service")}>
                 <option value="" disabled>
                   {f.servicePlaceholder}

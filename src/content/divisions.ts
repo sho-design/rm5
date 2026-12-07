@@ -42,6 +42,10 @@ export const divisionKeyByLabel: Record<string, DivisionKey> = {
   "Rehab and Recovery": "rehab",
 };
 
+/** Approved Pain Centre blurb (clinic copy). */
+export const painBlurbApproved =
+  "Nerve blocks, trigger point and joint injections performed by a physician, with family medicine and rehab in the same building. With a physician referral and a valid Ontario health card, the assessment and OHIP-listed injections cost you nothing. No family doctor? Our family medicine team can assess you and refer you within the same clinic.";
+
 export const divisions: Record<NavKey, Division> = {
   family: {
     key: "family",
@@ -114,15 +118,16 @@ export const divisions: Record<NavKey, Division> = {
     accent: "#C4573A",
     eyebrow: "Physician-led. OHIP-covered with a referral.",
     headline: "Pain Centre in Thornhill, with evening and weekend hours.",
-    blurb:
-      "Nerve blocks, trigger point and joint injections performed by a physician, with family medicine and rehab in the same building. With a physician referral and a valid Ontario health card, the assessment and OHIP-listed injections cost you nothing. No family doctor? Our family medicine team can assess you and refer you within the same clinic.",
+    // While new referrals are paused the last sentence changes (content/pain-referrals.ts); painBlurbApproved keeps the approved text.
+    blurb: painReferrals.open ? painBlurbApproved : painBlurbApproved.replace("No family doctor? Our family medicine team can assess you and refer you within the same clinic.", painReferrals.blurbEnd),
     cta: "Book a family medicine assessment",
     // The reason travels to the booking, so the review and confirmation say this is the route to a Pain Centre referral.
     ctaPage: painAssessPage,
     // Hidden while the Pain Centre is not taking new referrals (content/pain-referrals.ts).
-    cta2: painReferrals.open ? "Send a referral" : undefined,
-    cta2Page: painReferrals.open ? "/for-physicians#refer" : undefined,
-    footCta: "Start with a referral or an assessment.",
+    // While referrals are paused, the second button serves existing patients instead.
+    cta2: painReferrals.open ? "Send a referral" : painReferrals.existingCta,
+    cta2Page: painReferrals.open ? "/for-physicians#refer" : bookFor("pain", "followup"),
+    footCta: painReferrals.open ? "Start with a referral or an assessment." : painReferrals.footCta,
     explore: [
       { label: "All Pain Centre", page: "pain" },
       { label: "Back & neck", page: "painBack" },
@@ -134,7 +139,7 @@ export const divisions: Record<NavKey, Division> = {
     ],
     book: [
       { label: "Book a family medicine assessment", page: painAssessPage },
-      { label: "Referral from your doctor", page: "pain#first-visit" },
+      ...(painReferrals.open ? [{ label: "Referral from your doctor", page: "pain#first-visit" }] : []),
       { label: "Follow-up visit", page: bookFor("pain", "followup") },
       { label: "Procedure visit", page: bookFor("pain", "procedure") },
     ],

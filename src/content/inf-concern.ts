@@ -170,9 +170,11 @@ function routeFor(c: Concern, i: number): ConcernRoute {
       { t: c.t, d: c.d, to: c.page, tag: draft("About an hour") },
     ],
     next: {
-      lead: draft("Your first step is a consult. Screening comes first, and you decide after."),
-      cta: draft("Book a drip consult"),
-      to: bookFor("infusion", "consult"),
+      // Round 34: the drip pages book the drip itself, with screening at the start of the visit; this route sent
+      // people to a separate consult instead.
+      lead: draft("Book the drip itself. Screening with your nurse comes first, and nothing is mixed until you both agree."),
+      cta: draft("Book a drip"),
+      to: bookFor("infusion", "drip"),
       more: { t: draft("Compare these drips"), to: c.page },
     },
   };
