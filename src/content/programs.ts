@@ -214,7 +214,8 @@ export const eventPlan = {
   left: (n: number) => (n === 1 ? draft("Your event is tomorrow.") : n < 14 ? draft(`Your event is in ${n} days.`) : draft(`Your event is in about ${Math.round(n / 7)} weeks.`)),
   short: draft("Some steps need more time than that. Your nurse suggests what still fits."),
   tooLate: draft("Not enough time for this step. Your nurse suggests what still fits."),
-  between: (a: string, b: string) => draft(`Between ${a} and ${b}`),
+  // Round 34: a one-day window read "Between Sat Feb 6 and Sat Feb 6".
+  between: (a: string, b: string) => (a === b ? draft(`On ${a}`) : draft(`Between ${a} and ${b}`)),
   consultBy: (d: string) => draft(`As soon as you can, by ${d}`),
   consultSoon: draft("As soon as you can"),
   reason: (d: string) => draft(`Event ready program, event on ${d}`),
@@ -227,7 +228,7 @@ export const eventPlan = {
     { k: "neuro", t: draft("Neuromodulator"), rel: draft("3 to 4 weeks before"), from: 28, to: 21, d: draft("Time to settle before the day."), color: "#B98AD9" },
     { k: "nolaser", t: draft("No laser treatments"), rel: draft("Last 2 weeks"), from: 14, to: 0, d: draft("Lasers can leave redness, so none in the last 2 weeks."), color: "#F2B134" },
     { k: "glass", t: draft("Glass facial"), rel: draft("In the last week"), from: 7, to: 2, d: draft("A gentle facial in the final days."), color: "#E8A0A8" },
-    { k: "drip", t: draft("Hydration drip, if you like"), rel: draft("1 or 2 days before"), from: 2, to: 1, d: draft("After screening, at IV wellness."), color: "#7FC8A9" },
+    { k: "drip", t: draft("Hydration drip, if you like"), rel: draft("1 or 2 days before"), from: 2, to: 1, d: draft("Booked with Infusion Therapy, after screening."), color: "#7FC8A9" },
     { k: "event", t: draft("Your event"), rel: "", from: 0, to: 0, d: draft("Pick a date to see it on the plan."), color: "#14202E" },
   ],
 };

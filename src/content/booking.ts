@@ -183,6 +183,8 @@ export const registerCopy = {
     previousHint: "We request your records for you.",
   },
   consent: "I consent to Restoration Medical collecting this information to register me as a patient, as described in the ",
+  // Round 34: with family members added, "register me" read as if only the applicant was covered.
+  consentFamily: draft("I consent to Restoration Medical collecting this information to register me and the family members listed as patients, as described in the "),
   consentLink: "privacy policy",
   reminders: "Send me appointment reminders and clinic updates by email or text. Optional, unsubscribe any time.",
   submit: "Send my registration",

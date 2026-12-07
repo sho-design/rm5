@@ -1,5 +1,6 @@
 "use client";
 
+import { TextControls } from "@/components/chrome/TextControls";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -83,6 +84,7 @@ export function ViHeader() {
               </span>
             </Link>
             <span className="flex shrink-0 items-center gap-4">
+              <TextControls inverse compact labels={c.textControls} className="hidden text-[13px] lg:flex" />
               {/* Plain text, as on the English bar: the clinic does not want accidental emergency calls. */}
               <span className="hidden font-semibold text-sun sm:inline">
                 {c.emergency}

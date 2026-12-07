@@ -1,3 +1,4 @@
+import { TextControls } from "@/components/chrome/TextControls";
 import Link from "next/link";
 import { EmailText } from "@/components/ui/EmailText";
 import { Wordmark } from "@/components/chrome/Wordmark";
@@ -32,6 +33,7 @@ export function ViFooter() {
         <div className="flex flex-col gap-3.5">
           <Wordmark size="lg" href={viRoutes.home} label="Restoration Medical, trang chủ tiếng Việt" />
           <span className="pretty text-[14px] leading-[1.5] text-muted">{c.footerLead}</span>
+          <TextControls labels={c.textControls} className="flex-wrap text-[13px]" />
           <Link href={`${routes.book}?lang=vi`} className={buttonClass("primary", "md", "self-start")}>
             {c.book}
           </Link>

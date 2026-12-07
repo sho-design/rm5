@@ -388,7 +388,7 @@ const aesPath = { title: A.pathTitle, steps: A.path };
 export const aesSiblings = (self: string): NonNullable<Topic["related"]> => ({
   title: draft("More in Medical Aesthetics"),
   items: [
-    { t: draft("Treatment menu"), d: draft("Every treatment, by area or concern."), page: "aesMenu" },
+    { t: draft("Treatment menu"), d: draft("Every treatment we offer, by family."), page: "aesMenu" },
     ...(AD.services ?? []).map((x) => ({ t: x.title, d: x.desc, page: x.page })),
   ].filter((x) => x.page !== self),
 });

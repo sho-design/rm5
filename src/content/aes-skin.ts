@@ -259,7 +259,7 @@ export const seriesPlanner = {
   visitsLabel: draft("Number of visits"),
   dateLabel: draft("First visit"),
   visit: (n: number) => draft(`Visit ${n}`),
-  between: (a: string, b: string) => draft(`Between ${a} and ${b}`),
+  between: (a: string, b: string) => (a === b ? draft(`On ${a}`) : draft(`Between ${a} and ${b}`)),
   first: draft("Your first visit"),
   moved: draft("Moved from a Friday"),
   empty: draft("Pick a first date to see the rest of the series."),

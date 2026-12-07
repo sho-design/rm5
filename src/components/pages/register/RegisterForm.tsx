@@ -337,7 +337,7 @@ export function RegisterForm() {
               <Textarea id="reg-notes" name="notes" rows={3} />
             </FieldLabel>
             <ConsentRow id="reg-consent" name="consent" required error={errors["reg-consent"]} {...errorProps(errors, "reg-consent")}>
-              {caregiver ? x.helper.consent : registerCopy.consent}
+              {caregiver ? x.helper.consent : people.partner.length + people.children.length + people.parents.length > 0 ? registerCopy.consentFamily : registerCopy.consent}
               <SmartLink to="privacy" target="_blank" rel="noopener" className="font-semibold text-link">
                 {registerCopy.consentLink}
               </SmartLink>

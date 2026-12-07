@@ -285,7 +285,8 @@ export const baseSearchDocs: SearchDoc[] = [
     kind: "Aesthetics program",
     label: p.t,
     sub: `${p.forWhom}. ${p.length}.`,
-    page: `${routes.aesMenu}#program-${p.k}`,
+    // Round 34: the programs moved to Skin health plans; the event program opens the event planner on the menu.
+    page: p.k === "event" ? `${routes.aesMenu}#event-plan` : `${routes.aesPlans}#program-${p.k}`,
     keys: p.keys,
     weight: 0.85,
   })),

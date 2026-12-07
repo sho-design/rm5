@@ -580,3 +580,9 @@
 :root { --rm-logo-navy: #2C326D; }
 .rm-logo-name { color: var(--rm-logo-navy); }
 :root[data-theme="dark"] .rm-logo-name { color: #FFFFFF; }
+
+/* Division sub-menu tiles (round 34). High contrast drops the tints, so each tile needs an edge; dark tints sit close
+   to the page, so they get a faint one. Rehab's amber icon is 2.9:1 on its tint in light; the text amber passes 3:1. */
+[data-theme="contrast"] .rm-subnav-tile { border-color: var(--rm-ink); }
+[data-theme="dark"] .rm-subnav-tile { border-color: rgba(255, 255, 255, 0.16); }
+:root:not([data-theme="dark"]):not([data-theme="contrast"]) .rm-subnav[data-division="rehab"] .rm-subnav-tile > span:first-child { color: var(--rm-amber-text) !important; }

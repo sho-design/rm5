@@ -20,6 +20,16 @@ export const viChrome = {
     { t: draft("Liên hệ"), k: "contact" },
   ] as const,
   navLabel: draft("Các trang tiếng Việt"),
+  // Round 34: the Vietnamese pages had no text size control (a 66-year-old had to find it on the English footer).
+  textControls: {
+    group: draft("Cỡ chữ và độ tương phản"),
+    size: draft("Cỡ chữ"),
+    down: draft("Giảm cỡ chữ"),
+    reset: draft("Cỡ chữ mặc định"),
+    up: draft("Tăng cỡ chữ"),
+    upMax: draft("Tăng cỡ chữ (đã lớn nhất)"),
+    contrast: draft("Tương phản cao"),
+  },
   book: draft("Đặt lịch hẹn"),
   english: "English",
   englishLabel: "Read this page in English",

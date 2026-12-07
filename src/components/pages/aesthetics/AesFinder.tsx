@@ -8,7 +8,8 @@ import { cn } from "@/lib/cn";
 import { FemaleFace, MaleFace, type Face } from "./AesFaces";
 
 /** Booking visit per family, so the consult lands with the right clinician. */
-const visitFor: Record<AesTreatment["family"], string> = { injectables: "injectables", regenerative: "skin", energy: "laser", plasma: "consult", facials: "skin", skin: "skin" };
+// Round 34: the cards say "Book a consult", so injectables open the consult, not the injectables appointment.
+const visitFor: Record<AesTreatment["family"], string> = { injectables: "consult", regenerative: "skin", energy: "laser", plasma: "consult", facials: "skin", skin: "skin" };
 
 /** "60 min", "45 to 75 min" or "Planned at consult", from the clinic's session lengths. */
 function visitTime(t: AesTreatment) {

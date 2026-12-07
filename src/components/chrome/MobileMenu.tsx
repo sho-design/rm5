@@ -261,7 +261,7 @@ export function MobileMenu({
           </div>
           <div className="flex flex-col gap-2.5">
             <span className="text-[13px] font-semibold tracking-[.04em] text-white/55">
-              CLINICS
+              Clinics
             </span>
             {locations.map((l) => (
               <Link
