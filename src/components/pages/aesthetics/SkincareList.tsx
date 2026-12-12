@@ -102,17 +102,9 @@ function Product({ p }: { p: SkinProduct }) {
         )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:gap-2 sm:p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-display text-[19px] font-medium leading-[1.2] tracking-[-.01em]">
-            {p.name}
-          </h3>
-          <span className="shrink-0 text-[17px] font-semibold tabular-nums">
-            ${p.srp}
-          </span>
-        </div>
-        <span className="text-[13px] font-semibold text-muted">
-          {p.size}, {c.plusHst}
-        </span>
+        <h3 className="font-display text-[19px] font-medium leading-[1.2] tracking-[-.01em]">
+          {p.name}
+        </h3>
         <p className="pretty text-[14px] leading-[1.5] text-secondary">
           {p.d ?? c.noDesc}
         </p>
@@ -134,7 +126,7 @@ function Product({ p }: { p: SkinProduct }) {
   );
 }
 
-/** The full retail list, grouped as SkinCeuticals groups it, with a jump row and how to buy. */
+/** Everything we carry, by type and grouped by the job it does, with a jump row and how to buy. No brands or prices. */
 export function SkincareList() {
   // Products shown under each skin type filter: those tagged with it, plus those that suit all skin.
   const counts: Record<string, number> = Object.fromEntries(

@@ -96,21 +96,16 @@ export function ApplyAndCompare() {
           </p>
         </div>
         <div className="overflow-x-auto rounded-[20px] border border-border">
-          <table className="w-full min-w-[520px] border-collapse text-left text-[14px] leading-[1.45]">
+          {/* Brand agnostic (Dec 2026): the row is named by the skin it suits; the product names said the same. */}
+          <table className="w-full min-w-[420px] border-collapse text-left text-[14px] leading-[1.45]">
             <caption className="sr-only">{scVitC.caption}</caption>
             <thead className="bg-lilac-tint">
               <tr>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  {scVitC.cols.name}
-                </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
                   {scVitC.cols.suits}
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
                   {scVitC.cols.what}
-                </th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">
-                  {scVitC.cols.price}
                 </th>
               </tr>
             </thead>
@@ -121,14 +116,10 @@ export function ApplyAndCompare() {
                   <tr key={r.id} className="border-t border-border align-top">
                     <th scope="row" className="px-4 py-3 font-semibold">
                       <a href={`#${p.id}`} className="hover:underline">
-                        {p.name}
+                        {r.suits}
                       </a>
                     </th>
-                    <td className="px-4 py-3">{r.suits}</td>
                     <td className="px-4 py-3 text-secondary">{p.d}</td>
-                    <td className="px-4 py-3 text-right tabular-nums">
-                      ${p.srp}
-                    </td>
                   </tr>
                 );
               })}

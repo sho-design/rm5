@@ -38,11 +38,11 @@ const pages: SearchEntry[] = [
     sub: d.d,
     page: dripRoute(d.slug),
   })),
-  // Every SkinCeuticals product and aesthetics program, straight to its card ("CE Ferulic", "glass skin").
+  // Every skincare product type and aesthetics program, straight to its card ("vitamin C serum", "glass skin").
   ...skinProducts.map((p) => ({
-    kind: "SkinCeuticals",
+    kind: "Skincare",
     label: p.name,
-    sub: `$${p.srp} plus HST, ${p.size}${p.d ? `. ${p.d}` : ""}`,
+    sub: p.d ?? "",
     page: `${routes.aesSkincare}#${p.id}`,
   })),
 ];

@@ -844,3 +844,14 @@ New animated diagram on /infusion-therapy/iron-therapy, after "How it works": IV
 ## Pain Centre: "How a guided injection works" (2026-11-11)
 
 New animated diagram on /pain-centre: referral, a wireless handheld ultrasound scanner on the skin with sound waves and a wireless link to a tablet, the live image, the needle guided to the target (on the body and on the screen together), and a note back to the family doctor. Four steps light up their part; it advances while on screen, pauses on Pause or a tapped step, is still with reduced motion and full strength in high contrast. All copy draft for Dr. Nguyen: title "Guided by what we can see."; lead "Procedures here are guided by a wireless handheld ultrasound, so the physician sees the area live on a tablet. No X-ray and no radiation."; steps "Referral and assessment", "A live picture", "Guided placement" ("places the medicine at the spot planned at your assessment"), "A note to your doctor". Caption "Illustration. Your physician explains your own procedure."
+
+## Skincare page made brand agnostic (2026-12-12)
+
+At the clinic's request, the Skincare we carry page no longer names a brand. Changes:
+- Products are named by what they are ("Vitamin C serum, normal to dry skin", "Tinted mineral sunscreen SPF 50"). Product ids in links changed to match (for example `#vitc-dry`).
+- Brand prices, sizes and routine totals are gone. The page says your nurse gives you prices at the visit, plus HST. The same goes for the home regimens (also on the Vietnamese aesthetics page) and the men's routine.
+- Three products with no description were dropped (Advanced RGN-6, Advanced Sili-gel, A.G.E. Ultra Serum), since they could not be named plainly.
+- The vitamin C table now reads by skin type and what each serum is.
+- Page title, search entries and the aesthetics service card no longer name the brand. Vietnamese regimens got Vietnamese product names (draft, for the clinician's review).
+
+Still naming the brand elsewhere, not changed: the treatment menu (skin health family, facials and the brands list), the facials page, the men's peel option and the Vietnamese "Kế hoạch chăm sóc da" card.

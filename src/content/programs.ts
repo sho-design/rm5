@@ -2,9 +2,9 @@ import { draft } from "./review";
 import { bookFor } from "@/lib/routes";
 
 /*
- * Treatment programs and SkinCeuticals regimens (plan doc "intake, treatment plans and combined pricing",
- * November 2026). Programs carry no prices: each is quoted in writing at the consult. Regimens show the
- * SkinCeuticals suggested retail prices from the July 2, 2026 list. Every line is draft until the clinic
+ * Treatment programs and home skincare regimens (plan doc "intake, treatment plans and combined pricing",
+ * November 2026). Programs carry no prices: each is quoted in writing at the consult. Regimens name product types,
+ * not brands, and carry no prices (Dec 2026). Every line is draft until the clinic
  * and Dr. Nguyen sign it off; steps and lengths are typical practice for the physicians to confirm.
  */
 
@@ -99,7 +99,7 @@ export const aesPrograms: Program[] = [
 export const combinedPlans: { k: string; t: string; start: string; then: string; upkeep: string; keys: string; to: string; toLabel: string }[] = [
   { k: "hair", t: draft("Hair restoration plus"), start: draft("Doctor visit and bloodwork (OHIP)"), then: draft("Iron therapy if ferritin is low, PRP for the scalp monthly four times, a Biotin drip monthly if wanted"), upkeep: draft("PRP every 3 to 6 months; ferritin rechecked"), keys: "hair loss thinning hair balding iron ferritin biotin", to: bookFor("family", "concern"), toLabel: draft("Book a doctor visit") },
   { k: "tired", t: draft("Tired all the time"), start: draft("Doctor visit and bloodwork (OHIP)"), then: draft("Iron therapy if low, B12 or vitamin D shots if low, otherwise a Hydration or Multivitamin drip routine"), upkeep: draft("A monthly drip or shot; yearly bloodwork"), keys: "tired fatigue exhausted low energy iron b12 vitamin d", to: bookFor("family", "concern"), toLabel: draft("Book a doctor visit") },
-  { k: "skin", t: draft("Skin from within"), start: draft("Aesthetics consult and photos"), then: draft("Glass skin program with an Antioxidant drip monthly"), upkeep: draft("HydraFacial and an Antioxidant drip monthly; a SkinCeuticals regimen"), keys: "glow skin drip antioxidant glass skin", to: bookFor("aesthetics", "consult"), toLabel: draft("Book a complimentary consult") },
+  { k: "skin", t: draft("Skin from within"), start: draft("Aesthetics consult and photos"), then: draft("Glass skin program with an Antioxidant drip monthly"), upkeep: draft("HydraFacial and an Antioxidant drip monthly; a home skincare regimen"), keys: "glow skin drip antioxidant glass skin", to: bookFor("aesthetics", "consult"), toLabel: draft("Book a complimentary consult") },
   { k: "event", t: draft("Event ready plus"), start: draft("Consult 6 to 8 weeks before"), then: draft("Event ready program and a Hydration drip a day or two before"), upkeep: draft("None, or a membership"), keys: "wedding event hydration drip", to: bookFor("aesthetics", "consult"), toLabel: draft("Book a complimentary consult") },
   { k: "active", t: draft("Active and recovering"), start: draft("Rehab assessment"), then: draft("Physio or chiro plan, and a Hydration drip around events"), upkeep: draft("Massage, 25 or 55 minutes, monthly"), keys: "athlete sports recovery physio hydration drip", to: bookFor("rehab", "assessment"), toLabel: draft("Book a rehab assessment") },
 ];
@@ -122,10 +122,9 @@ export const programsCopy = {
   startLabel: draft("Starts with"),
   thenLabel: draft("Then, uninsured and priced in writing first"),
   upkeepLabel: draft("Upkeep"),
-  regEyebrow: draft("SkinCeuticals regimens"),
+  regEyebrow: draft("Home regimens"),
   regTitle: draft("A routine to take home."),
-  regLead: draft("Every plan comes with a recommended home routine, with products sold separately. These are starting points; your nurse adjusts them to your skin at the consult. Prices are SkinCeuticals suggested retail, HST extra."),
-  regTotal: draft("Total, HST extra"),
+  regLead: draft("Every plan comes with a recommended home routine, with products sold separately. These are starting points; your nurse adjusts them to your skin at the consult and gives you prices."),
   regAm: draft("Morning"),
   regPm: draft("Night"),
   regPmNone: draft("Your usual cleanser and moisturizer."),
@@ -134,24 +133,26 @@ export const programsCopy = {
   regHow: draft("How they work together"),
   /** What each product is, in plain words, shown under its name in the regimen cards. */
   roles: {
-    "gentle-cleanser": draft("Cleanser. Washes off oil, makeup and sunscreen without drying."),
-    "simply-clean": draft("Cleanser. Washes the day off your skin."),
-    "soothing-cleanser": draft("Cleanser. A mild wash for skin that stings easily."),
-    "lha-cleansing-gel": draft("Cleanser. A gel wash with gentle acids for pores."),
-    "ce-ferulic": draft("Vitamin C serum. Antioxidant care under your sunscreen."),
-    "phloretin-cf": draft("Vitamin C serum. Antioxidant care for uneven tone."),
-    "silymarin-cf": draft("Vitamin C serum made for oily skin."),
-    "serum-10-aox": draft("Vitamin C serum at a lower strength, for sensitive skin."),
-    "tnxa-shot": draft("Tone serum. Tranexamic acid for dark spots."),
-    "retinol-03": draft("Retinol, a form of vitamin A, at a starter strength. Night only."),
-    "lha-serum": draft("Pore serum. Gentle acids that keep pores clear."),
-    "phyto-corrective-gel": draft("Calming gel with botanicals, for redness."),
-    "hydrating-b5-gel": draft("Hydrating gel with vitamin B5. Holds water in the skin."),
-    "epidermal-repair": draft("Moisturizer. Calming and protective while skin heals."),
-    "physical-fusion": draft("Sunscreen. Mineral SPF 50 with a sheer tint."),
-    "sheer-physical": draft("Sunscreen. Mineral SPF 50 with a matte finish."),
-    "clear-daily-soothing": draft("Sunscreen. A light SPF 50 for sensitive skin."),
+    "gentle-cleanser": draft("Washes off oil, makeup and sunscreen without drying."),
+    "gel-cleanser": draft("Washes the day off your skin."),
+    "soothing-cleanser": draft("A mild wash for skin that stings easily."),
+    "clarifying-cleanser": draft("Gentle acids that help keep pores clear."),
+    "vitc-dry": draft("Antioxidant care under your sunscreen."),
+    "vitc-oily": draft("Antioxidant care, and a good fit for uneven tone."),
+    "vitc-acne": draft("Antioxidant care made for oily skin."),
+    "vitc-gentle": draft("A lower strength, for sensitive skin."),
+    "tone-serum": draft("Tranexamic acid for dark spots."),
+    "retinol-03": draft("Retinol is a form of vitamin A. A starter strength, night only."),
+    "pore-serum": draft("Gentle acids that keep pores clear."),
+    "calming-gel": draft("Botanicals that calm redness."),
+    "hydrating-gel": draft("Vitamin B5 and hyaluronic acid. Holds water in the skin."),
+    "recovery-moisturizer": draft("Calming and protective while skin heals."),
+    "sunscreen-tinted": draft("A sheer tint that blends in."),
+    "sunscreen-matte": draft("A matte finish, no white shine."),
+    "sunscreen-sensitive": draft("Light, for sensitive or oily skin."),
   } as Record<string, string>,
+  /** Product names in another language, by id; English uses the names in skincare.ts. */
+  names: undefined as Record<string, string> | undefined,
   seeAll: draft("See all the skincare we carry"),
   regNote: draft("We sell these products and earn from their sale. Buying them is never a condition of treatment."),
 };
@@ -161,44 +162,44 @@ export const programsCopy = {
 /** pairsTo (round 30): the "Often paired with" items as links, in order, when each has a page to go to. */
 export type Regimen = { k: string; t: string; why: string; how: string; items: string[]; pairs: string; pairsTo?: { t: string; to: string }[]; am: string[]; pm: string[]; note?: string };
 
-/** Product ids from `skincare.ts`; names and prices come from there. */
+/** Product ids from `skincare.ts`; names come from there. */
 export const regimens: Regimen[] = [
   {
     k: "starter",
     t: draft("Starter"),
     why: draft("New to skincare? Start here. Two steps each morning, and nothing new at night."),
     how: draft("The serum goes on clean skin first and soaks in. The sunscreen goes on top and shields your skin from the sun all day. If you keep only one step, keep the sunscreen."),
-    items: ["ce-ferulic", "physical-fusion"], pairs: draft("Any first plan"), am: ["ce-ferulic", "physical-fusion"], pm: [] },
+    items: ["vitc-dry", "sunscreen-tinted"], pairs: draft("Any first plan"), am: ["vitc-dry", "sunscreen-tinted"], pm: [] },
   {
     k: "pigment",
     t: draft("Pigment and tone"),
     why: draft("For dark spots, patches or uneven colour, including after a laser or a peel."),
     how: draft("A gentle wash lets the serums soak in. The vitamin C serum gives antioxidant care, and the tone serum works on dark spots, morning and night. Sunscreen matters most here, because daylight can darken spots again."),
-    items: ["gentle-cleanser", "phloretin-cf", "tnxa-shot", "physical-fusion"], pairs: draft("Glass skin, PicoSure, peels"), pairsTo: [{ t: draft("Glass skin"), to: "aesPlans#program-glass" }, { t: "PicoSure", to: "/medical-aesthetics/laser/picosure" }, { t: draft("Peels"), to: "aesMenu#family-facials" }], am: ["gentle-cleanser", "phloretin-cf", "tnxa-shot", "physical-fusion"], pm: ["gentle-cleanser", "tnxa-shot"] },
+    items: ["gentle-cleanser", "vitc-oily", "tone-serum", "sunscreen-tinted"], pairs: draft("Glass skin, PicoSure, peels"), pairsTo: [{ t: draft("Glass skin"), to: "aesPlans#program-glass" }, { t: "PicoSure", to: "/medical-aesthetics/laser/picosure" }, { t: draft("Peels"), to: "aesMenu#family-facials" }], am: ["gentle-cleanser", "vitc-oily", "tone-serum", "sunscreen-tinted"], pm: ["gentle-cleanser", "tone-serum"] },
   {
     k: "aging",
     t: draft("Lines and aging"),
     why: draft("For fine lines and skin that feels less firm. Mornings protect, nights renew."),
     how: draft("In the morning: wash, vitamin C serum, then sunscreen to protect from daylight. At night: wash, then retinol, a form of vitamin A that works while you sleep. Retinol can make skin dry or pink at first, so go slowly and always wear sunscreen the next day."),
-    items: ["simply-clean", "ce-ferulic", "retinol-03", "sheer-physical"], pairs: draft("Neuromodulator, Aging well, yearly, Baby CO\u2082"), pairsTo: [{ t: draft("Neuromodulator"), to: "aesInjectables" }, { t: draft("Aging well, yearly"), to: "aesPlans#program-yearly" }, { t: "Baby CO\u2082", to: "/medical-aesthetics/laser/eco2" }], am: ["simply-clean", "ce-ferulic", "sheer-physical"], pm: ["simply-clean", "retinol-03"], note: draft("Start retinol 2 or 3 nights a week and build up as your skin allows.") },
+    items: ["gel-cleanser", "vitc-dry", "retinol-03", "sunscreen-matte"], pairs: draft("Neuromodulator, Aging well, yearly, Baby CO\u2082"), pairsTo: [{ t: draft("Neuromodulator"), to: "aesInjectables" }, { t: draft("Aging well, yearly"), to: "aesPlans#program-yearly" }, { t: "Baby CO\u2082", to: "/medical-aesthetics/laser/eco2" }], am: ["gel-cleanser", "vitc-dry", "sunscreen-matte"], pm: ["gel-cleanser", "retinol-03"], note: draft("Start retinol 2 or 3 nights a week and build up as your skin allows.") },
   {
     k: "acne",
     t: draft("Oily and acne-prone"),
     why: draft("For oily skin, blackheads and breakouts."),
     how: draft("The cleanser and the night serum use gentle acids that clear oil out of pores. The morning vitamin C serum is made for oily skin, and a light sunscreen protects without feeling heavy. Skin can feel a little dry in the first weeks. Tell your nurse if it stings."),
-    items: ["lha-cleansing-gel", "silymarin-cf", "lha-serum", "clear-daily-soothing"], pairs: draft("Acne scar program, Clarity II"), pairsTo: [{ t: draft("Acne scar program"), to: "aesPlans#program-scars" }, { t: "Clarity II", to: "/medical-aesthetics/laser/clarity-ii" }], am: ["lha-cleansing-gel", "silymarin-cf", "clear-daily-soothing"], pm: ["lha-cleansing-gel", "lha-serum"] },
+    items: ["clarifying-cleanser", "vitc-acne", "pore-serum", "sunscreen-sensitive"], pairs: draft("Acne scar program, Clarity II"), pairsTo: [{ t: draft("Acne scar program"), to: "aesPlans#program-scars" }, { t: "Clarity II", to: "/medical-aesthetics/laser/clarity-ii" }], am: ["clarifying-cleanser", "vitc-acne", "sunscreen-sensitive"], pm: ["clarifying-cleanser", "pore-serum"] },
   {
     k: "redness",
     t: draft("Redness and sensitive"),
     why: draft("For skin that flushes, stings easily or reacts to new products."),
     how: draft("Every step is mild. A soft cleanser, a lower strength vitamin C serum, then a calming gel, morning and night. A light sunscreen finishes the morning, because sun and heat can bring on redness."),
-    items: ["soothing-cleanser", "phyto-corrective-gel", "serum-10-aox", "clear-daily-soothing"], pairs: draft("Redness and rosacea program"), pairsTo: [{ t: draft("Redness and rosacea program"), to: "aesPlans#program-redness" }], am: ["soothing-cleanser", "serum-10-aox", "phyto-corrective-gel", "clear-daily-soothing"], pm: ["soothing-cleanser", "phyto-corrective-gel"] },
+    items: ["soothing-cleanser", "calming-gel", "vitc-gentle", "sunscreen-sensitive"], pairs: draft("Redness and rosacea program"), pairsTo: [{ t: draft("Redness and rosacea program"), to: "aesPlans#program-redness" }], am: ["soothing-cleanser", "vitc-gentle", "calming-gel", "sunscreen-sensitive"], pm: ["soothing-cleanser", "calming-gel"] },
   {
     k: "recovery",
     t: draft("Recovery kit"),
     why: draft("For the days and weeks after a laser, plasma or peel, while your skin heals."),
     how: draft("Wash gently, then layer a calming gel and a hydrating gel that holds water in the skin. At night, a moisturizer protects it while it heals. Mineral sunscreen goes on every morning, because healing skin burns more easily. Your nurse tells you when to go back to your usual routine."),
-    items: ["gentle-cleanser", "phyto-corrective-gel", "epidermal-repair", "hydrating-b5-gel", "physical-fusion"], pairs: draft("After CO\u2082, plasma, PicoSure or a peel"), am: ["gentle-cleanser", "phyto-corrective-gel", "hydrating-b5-gel", "physical-fusion"], pm: ["gentle-cleanser", "phyto-corrective-gel", "hydrating-b5-gel", "epidermal-repair"] },
+    items: ["gentle-cleanser", "calming-gel", "recovery-moisturizer", "hydrating-gel", "sunscreen-tinted"], pairs: draft("After CO\u2082, plasma, PicoSure or a peel"), am: ["gentle-cleanser", "calming-gel", "hydrating-gel", "sunscreen-tinted"], pm: ["gentle-cleanser", "calming-gel", "hydrating-gel", "recovery-moisturizer"] },
 ];
 
 /**

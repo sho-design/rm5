@@ -251,7 +251,7 @@ export const divisions: Record<NavKey, Division> = {
       { title: "Laser", desc: draft("Hair removal, redness, pigment and texture."), page: "aesLaser", image: images.services.aesthetics[2] },
       { title: "Skin health plans", desc: "A year of care, mapped with your clinician.", page: "aesPlans", image: images.services.aesthetics[3] },
       // Nov 2026: Skincare and Men's had their own pages but no card here.
-      { title: draft("Skincare we carry"), desc: draft("SkinCeuticals at the clinic, with a home routine built around your skin."), page: "aesSkincare", image: images.services.aesthetics[4] },
+      { title: draft("Skincare we carry"), desc: draft("Medical-grade skincare at the clinic, with a home routine built around your skin."), page: "aesSkincare", image: images.services.aesthetics[4] },
       { title: "Men’s aesthetics", desc: draft("The same treatments, planned for men’s skin and features."), page: "aesMen", image: images.aesMen },
     ],
   },

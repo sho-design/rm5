@@ -9,10 +9,9 @@ import {
 import { menFaq, menFaqTitle, menRoutine as c } from "@/content/aes-men";
 import { skinProduct } from "@/content/skincare";
 
-/** A three-product SkinCeuticals routine (suggested retail, HST extra) and the questions men usually ask. */
+/** A three-product home routine, by product type with no brands or prices (Dec 2026), and the questions men usually ask. */
 export function MenRoutine() {
   const items = c.items.map((it) => ({ ...it, p: skinProduct(it.id) }));
-  const total = items.reduce((s, x) => s + x.p.srp, 0);
   return (
     <Section className="rm-paper grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
       <div className="flex flex-col gap-5">
@@ -38,12 +37,7 @@ export function MenRoutine() {
                 {i + 1}
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-[16px] font-semibold">{x.p.name}</span>
-                  <span className="shrink-0 tabular-nums text-[15px]">
-                    ${x.p.srp}
-                  </span>
-                </span>
+                <span className="text-[16px] font-semibold">{x.p.name}</span>
                 <span className="text-[13px] font-semibold text-lilac-text">
                   {x.when}
                 </span>
@@ -55,10 +49,6 @@ export function MenRoutine() {
           ))}
         </ol>
         <div className="flex flex-col gap-1">
-          <span className="flex items-baseline justify-between text-[15px] font-semibold">
-            <span>{c.total}</span>
-            <span className="tabular-nums">${total}</span>
-          </span>
           <span className="text-[13px] text-secondary">{c.note}</span>
           <SmartLink
             to={c.more.page}

@@ -202,7 +202,7 @@ export function CombinedPlans({
   );
 }
 
-/** SkinCeuticals home regimens with suggested retail prices. Used on Skincare we carry (and the Vietnamese aesthetics page). */
+/** Home regimens by product type, no brands or prices (Dec 2026). Used on Skincare we carry (and the Vietnamese aesthetics page). */
 export function SkinRegimens({
   list = regimens,
   c = programsCopy,
@@ -225,7 +225,6 @@ export function SkinRegimens({
       <ul className="grid grid-cols-1 gap-card md:grid-cols-2 xl:grid-cols-3">
         {list.map((r) => {
           const items = r.items.map(skinProduct);
-          const total = items.reduce((s, p) => s + p.srp, 0);
           return (
             <li
               key={r.k}
@@ -242,14 +241,7 @@ export function SkinRegimens({
               <ul className="flex flex-col gap-2.5 text-[14px]">
                 {items.map((p) => (
                   <li key={p.id} className="flex flex-col gap-0.5">
-                    <span className="flex items-baseline gap-2">
-                      <span className="pretty font-semibold">{p.name}</span>
-                      <span
-                        aria-hidden
-                        className="min-w-4 flex-1 translate-y-[-3px] border-b border-dotted border-ink-3"
-                      />
-                      <span className="shrink-0 tabular-nums">${p.srp}</span>
-                    </span>
+                    <span className="pretty font-semibold">{c.names?.[p.id] ?? p.name}</span>
                     {c.roles[p.id] ? (
                       <span className="pretty text-[13px] leading-[1.4] text-secondary">{c.roles[p.id]}</span>
                     ) : null}
@@ -286,7 +278,7 @@ export function SkinRegimens({
                             >
                               {n + 1}
                             </span>
-                            {skinProduct(id).name}
+                            {c.names?.[id] ?? skinProduct(id).name}
                           </li>
                         ))}
                       </ol>
@@ -304,10 +296,6 @@ export function SkinRegimens({
                 ) : null}
               </div>
               <div className="mt-auto flex flex-col gap-1 text-[14px]">
-                <span className="flex items-baseline justify-between font-semibold">
-                  <span>{c.regTotal}</span>
-                  <span className="tabular-nums">${total}</span>
-                </span>
                 <span className="text-[13px] text-secondary">
                   {c.regPairs}:{" "}
                   {r.pairsTo

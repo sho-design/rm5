@@ -125,10 +125,10 @@ export const searchExtras: SearchDoc[] = [
   },
   {
     kind: draft("Medical Aesthetics"),
-    label: draft("SkinCeuticals skincare"),
-    sub: draft("Every product we carry, with prices"),
+    label: draft("Skincare we carry"),
+    sub: draft("Every kind of product we carry, and home routines"),
     page: "/medical-aesthetics/skincare",
-    keys: "skinceuticals skin ceuticals ce ferulic phloretin vitamin c serum sunscreen spf retinol skincare skin care products regimen routine home care kem chống nắng",
+    keys: "vitamin c serum antioxidant cleanser toner moisturizer sunscreen spf retinol skincare skin care products regimen routine home care kem chống nắng",
   },
   // PRP for thinning hair (aesthetics): the menu lists it under PRP, which nobody searches for.
   {

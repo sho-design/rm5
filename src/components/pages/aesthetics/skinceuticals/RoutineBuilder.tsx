@@ -8,7 +8,6 @@ import {
   SmartLink,
   TextLink,
 } from "@/components/ui";
-import { Flow } from "@/components/ui/Flow";
 import { scBuilder as c } from "@/content/aes-skinceuticals";
 import { programsCopy, regimens } from "@/content/programs";
 import {
@@ -235,7 +234,7 @@ function Choices<T extends { k: string; t: string }>({
 
 /**
  * Routine builder: pick a skin type and a main concern, get the closest regimen from programs.ts as a shelf of
- * bottles that slide on in order (numbered), the morning and night order, and the total rolling up. Links to the full
+ * bottles that slide on in order (numbered) and the morning and night order. No prices (brand agnostic, Dec 2026). Links to the full
  * regimen with notes. A starting point only; the nurse adjusts it at the consult.
  */
 export function RoutineBuilder() {
@@ -267,7 +266,6 @@ export function RoutineBuilder() {
     const fit = skinProducts.find((q) => q.group === "prevent" && q.shape === p.shape && q.skin.includes(skin as (typeof q.skin)[number]));
     return fit ?? p;
   });
-  const total = items.reduce((s, p) => s + p.srp, 0);
 
   return (
     <Section id="routine-builder" className="rm-paper scroll-mt-24">
@@ -299,21 +297,9 @@ export function RoutineBuilder() {
         </div>
 
         <div className="flex flex-col gap-6 rounded-[24px] bg-white p-5 md:p-8">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h3 className="font-display text-[24px] font-medium leading-[1.1] lg:text-[28px]">
-              {c.shelfLabel(r.t)}
-            </h3>
-            <div className="flex flex-col items-end gap-0.5">
-              <span className="text-[13px] font-semibold text-muted">
-                {c.total}
-              </span>
-              <Flow
-                value={total}
-                prefix="$"
-                className="font-display text-[32px] font-medium leading-none tabular-nums"
-              />
-            </div>
-          </div>
+          <h3 className="font-display text-[24px] font-medium leading-[1.1] lg:text-[28px]">
+            {c.shelfLabel(r.t)}
+          </h3>
           <p className="pretty -mt-2 max-w-[640px] text-[15px] leading-[1.5] text-secondary">
             {r.why}
           </p>
@@ -342,13 +328,8 @@ export function RoutineBuilder() {
                   </span>
                   <Bottle shape={p.shape} fill={bodyFill[p.group]} />
                 </span>
-                <span className="flex flex-col gap-0.5 px-1">
-                  <span className="pretty text-[13px] font-semibold leading-[1.3]">
-                    {p.name}
-                  </span>
-                  <span className="text-[13px] tabular-nums text-secondary">
-                    ${p.srp}
-                  </span>
+                <span className="pretty px-1 text-[13px] font-semibold leading-[1.3]">
+                  {p.name}
                 </span>
               </li>
             ))}
@@ -418,7 +399,7 @@ export function RoutineBuilder() {
             <span className="text-[13px] text-muted">{c.totalNote}</span>
           </div>
           <p className="sr-only" aria-live="polite">
-            {`${c.shelfLabel(r.t)}. ${items.length} products, $${total}.`}
+            {`${c.shelfLabel(r.t)}. ${items.length} products.`}
           </p>
         </div>
       </div>

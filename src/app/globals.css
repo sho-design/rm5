@@ -399,7 +399,7 @@
   display: none;
 }
 
-/* A card opened from search or a link (#ce-ferulic, #regimen-aging) is outlined so it is easy to find (round 28). */
+/* A card opened from search or a link (#vitc-dry, #regimen-aging) is outlined so it is easy to find (round 28). */
 [data-skin-types]:target,
 [id^="regimen-"]:target,
 [id^="program-"]:target,

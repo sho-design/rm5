@@ -74,7 +74,7 @@ export interface Topic {
   coverageChooser?: boolean;
   /** Show the aesthetics "lightest option first" ladder. */
   ladder?: boolean;
-  /** Show the SkinCeuticals home regimens. */
+  /** Show the home skincare regimens. */
   regimens?: boolean;
   path?: { title: string; steps: PathStep[] };
   faq?: TopicFaq[];

@@ -2,9 +2,9 @@ import { draft } from "./review";
 import { aesPrograms, combinedPlans, programsCopy, regimens, type Program, type Regimen } from "./programs";
 
 /*
- * Vietnamese programs, combined plans and SkinCeuticals regimens (November 2026). Same structure, order, product
- * names and prices as `programs.ts`; only the words change. Unreviewed: a fluent clinician must check the wording and
- * the clinic must approve it before launch. Treatment and product brand names stay in English, as on the clinic menu.
+ * Vietnamese programs, combined plans and home skincare regimens (November 2026). Same structure and order
+ * as `programs.ts`; only the words change, product names included (`names`). Unreviewed: a fluent clinician must check the wording and
+ * the clinic must approve it before launch. Treatment brand names stay in English, as on the clinic menu.
  */
 
 export const viProgramsCopy: typeof programsCopy = {
@@ -28,36 +28,54 @@ export const viProgramsCopy: typeof programsCopy = {
   startLabel: draft("Bắt đầu với"),
   thenLabel: draft("Sau đó, tự trả, có báo giá bằng văn bản trước"),
   upkeepLabel: draft("Duy trì"),
-  regEyebrow: draft("Quy trình SkinCeuticals"),
+  regEyebrow: draft("Quy trình chăm sóc tại nhà"),
   regTitle: draft("Chăm sóc da tại nhà."),
   regLead: draft(
-    "Mỗi kế hoạch đều có quy trình chăm sóc tại nhà. Đây là gợi ý ban đầu; y tá sẽ điều chỉnh theo làn da của bạn tại buổi tư vấn. Giá theo giá bán lẻ đề nghị của SkinCeuticals, chưa gồm HST.",
+    "Mỗi kế hoạch đều có quy trình chăm sóc tại nhà. Đây là gợi ý ban đầu; y tá sẽ điều chỉnh theo làn da của bạn tại buổi tư vấn và báo giá cho bạn.",
   ),
-  regTotal: draft("Tổng cộng, chưa gồm HST"),
   regAm: draft("Buổi sáng"),
   regPm: draft("Buổi tối"),
   regPmNone: draft("Sữa rửa mặt và kem dưỡng bạn đang dùng."),
   regOrder: draft("Thứ tự sử dụng"),
   regPairs: draft("Thường đi kèm với"),
   regHow: draft("Các sản phẩm phối hợp thế nào"),
+  names: {
+    "gentle-cleanser": draft("Sữa rửa mặt dạng kem dịu nhẹ"),
+    "gel-cleanser": draft("Gel rửa mặt"),
+    "soothing-cleanser": draft("Sữa rửa mặt dạng kem làm dịu"),
+    "clarifying-cleanser": draft("Gel rửa mặt làm sạch lỗ chân lông"),
+    "vitc-dry": draft("Serum vitamin C, da thường đến khô"),
+    "vitc-oily": draft("Serum vitamin C, da thường đến dầu"),
+    "vitc-acne": draft("Serum vitamin C, da dầu và dễ nổi mụn"),
+    "vitc-gentle": draft("Serum vitamin C dịu nhẹ"),
+    "tone-serum": draft("Serum làm đều màu da"),
+    "retinol-03": draft("Kem retinol 0.3%"),
+    "pore-serum": draft("Serum làm sạch lỗ chân lông"),
+    "calming-gel": draft("Gel làm dịu từ thực vật"),
+    "hydrating-gel": draft("Gel cấp ẩm"),
+    "recovery-moisturizer": draft("Kem dưỡng phục hồi"),
+    "sunscreen-tinted": draft("Kem chống nắng khoáng có màu SPF 50"),
+    "sunscreen-matte": draft("Kem chống nắng khoáng hoàn thiện lì SPF 50"),
+    "sunscreen-sensitive": draft("Kem chống nắng nhẹ SPF 50"),
+  } as Record<string, string> | undefined,
   roles: {
-    "gentle-cleanser": draft("Sữa rửa mặt. Làm sạch dầu, trang điểm và kem chống nắng mà không làm khô da."),
-    "simply-clean": draft("Sữa rửa mặt. Làm sạch da sau một ngày."),
-    "soothing-cleanser": draft("Sữa rửa mặt dịu nhẹ cho da dễ rát."),
-    "lha-cleansing-gel": draft("Gel rửa mặt có acid nhẹ cho lỗ chân lông."),
-    "ce-ferulic": draft("Serum vitamin C. Chống oxy hóa, thoa dưới kem chống nắng."),
-    "phloretin-cf": draft("Serum vitamin C. Chống oxy hóa cho da không đều màu."),
-    "silymarin-cf": draft("Serum vitamin C dành cho da dầu."),
-    "serum-10-aox": draft("Serum vitamin C nồng độ thấp cho da nhạy cảm."),
-    "tnxa-shot": draft("Serum làm đều màu da. Tranexamic acid cho đốm nâu."),
-    "retinol-03": draft("Retinol, một dạng vitamin A, nồng độ cho người mới. Chỉ dùng buổi tối."),
-    "lha-serum": draft("Serum lỗ chân lông. Acid nhẹ giúp lỗ chân lông thông thoáng."),
-    "phyto-corrective-gel": draft("Gel làm dịu từ thực vật, cho da đỏ."),
-    "hydrating-b5-gel": draft("Gel cấp ẩm có vitamin B5. Giữ nước cho da."),
-    "epidermal-repair": draft("Kem dưỡng. Làm dịu và bảo vệ da khi đang lành."),
-    "physical-fusion": draft("Kem chống nắng khoáng SPF 50, có màu nhẹ."),
-    "sheer-physical": draft("Kem chống nắng khoáng SPF 50, hoàn thiện lì."),
-    "clear-daily-soothing": draft("Kem chống nắng SPF 50 nhẹ cho da nhạy cảm."),
+    "gentle-cleanser": draft("Làm sạch dầu, trang điểm và kem chống nắng mà không làm khô da."),
+    "gel-cleanser": draft("Làm sạch da sau một ngày."),
+    "soothing-cleanser": draft("Rửa mặt dịu nhẹ cho da dễ rát."),
+    "clarifying-cleanser": draft("Acid nhẹ giúp lỗ chân lông thông thoáng."),
+    "vitc-dry": draft("Chống oxy hóa, thoa dưới kem chống nắng."),
+    "vitc-oily": draft("Chống oxy hóa, hợp với da không đều màu."),
+    "vitc-acne": draft("Chống oxy hóa, dành cho da dầu."),
+    "vitc-gentle": draft("Nồng độ thấp hơn, cho da nhạy cảm."),
+    "tone-serum": draft("Tranexamic acid cho đốm nâu."),
+    "retinol-03": draft("Retinol là một dạng vitamin A. Nồng độ cho người mới, chỉ dùng buổi tối."),
+    "pore-serum": draft("Acid nhẹ giúp lỗ chân lông thông thoáng."),
+    "calming-gel": draft("Chiết xuất thực vật làm dịu da đỏ."),
+    "hydrating-gel": draft("Vitamin B5 và hyaluronic acid. Giữ nước cho da."),
+    "recovery-moisturizer": draft("Làm dịu và bảo vệ da khi đang lành."),
+    "sunscreen-tinted": draft("Có màu nhẹ, dễ hòa vào da."),
+    "sunscreen-matte": draft("Hoàn thiện lì, không để lại vệt trắng."),
+    "sunscreen-sensitive": draft("Nhẹ, cho da nhạy cảm hoặc da dầu."),
   } as Record<string, string>,
   seeAll: draft("Xem tất cả sản phẩm (tiếng Anh)"),
   regNote: draft("Chúng tôi bán các sản phẩm này và có lợi nhuận từ việc bán. Bạn không bao giờ phải mua sản phẩm để được điều trị."),
@@ -133,7 +151,7 @@ const comb: Record<string, Pick<(typeof combinedPlans)[number], "t" | "start" | 
     t: draft("Làn da từ bên trong"),
     start: draft("Tư vấn thẩm mỹ và chụp ảnh"),
     then: draft("Chương trình Da căng bóng, kèm truyền Antioxidant mỗi tháng"),
-    upkeep: draft("HydraFacial và truyền Antioxidant mỗi tháng; một quy trình SkinCeuticals"),
+    upkeep: draft("HydraFacial và truyền Antioxidant mỗi tháng; một quy trình chăm sóc da tại nhà"),
   },
   event: {
     t: draft("Chuẩn bị sự kiện, kèm truyền dịch"),

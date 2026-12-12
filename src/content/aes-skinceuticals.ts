@@ -1,7 +1,7 @@
 import { draft } from "./review";
 
 /*
- * SkinCeuticals page additions (Nov 2026): the "cleanse, correct, protect" idea, the morning shield explainer, a
+ * Skincare page additions (Nov 2026; brand agnostic since Dec 2026): the "cleanse, correct, protect" idea, the morning shield explainer, a
  * routine builder built on the regimens in programs.ts, how to apply, and the vitamin C serum comparison.
  * Written for someone new to skincare. Plain statements of what products are for, no results claims. All draft until
  * a nurse reviews them.
@@ -107,8 +107,7 @@ export const scBuilder = {
   am: draft("Morning"),
   pm: draft("Night"),
   pmNone: draft("Your usual cleanser and moisturizer."),
-  total: draft("Total"),
-  totalNote: draft("Prices are suggested retail, HST extra."),
+  totalNote: draft("Your nurse gives you prices at your visit, plus HST."),
   seeRegimen: draft(
     "See this regimen with notes on how the products work together",
   ),
@@ -170,21 +169,17 @@ export const scVitC = {
   ),
   caption: draft("Vitamin C serums we carry, by skin type"),
   cols: {
-    name: draft("Serum"),
     suits: draft("Usually suits"),
     what: draft("What it is"),
-    price: draft("Price"),
   },
   rows: [
-    { id: "ce-ferulic", suits: draft("Normal to dry skin") },
-    { id: "phloretin-cf", suits: draft("Normal to oily skin, uneven tone") },
-    { id: "silymarin-cf", suits: draft("Oily and acne-prone skin") },
+    { id: "vitc-dry", suits: draft("Normal to dry skin") },
+    { id: "vitc-oily", suits: draft("Normal to oily skin, uneven tone") },
+    { id: "vitc-acne", suits: draft("Oily and acne-prone skin") },
     {
-      id: "serum-10-aox",
+      id: "vitc-gentle",
       suits: draft("Sensitive skin, or a first vitamin C"),
     },
   ],
-  priceNote: draft(
-    "Suggested retail, HST extra. Not sure? Your nurse helps you choose.",
-  ),
+  priceNote: draft("Not sure? Your nurse helps you choose."),
 };

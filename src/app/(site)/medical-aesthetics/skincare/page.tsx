@@ -16,7 +16,7 @@ import { skincareCopy as c } from "@/content/skincare";
 import { bookFor } from "@/lib/routes";
 
 const baseMetadata: Metadata = {
-  title: "SkinCeuticals skincare",
+  title: "Skincare we carry",
   description: `${c.title} ${c.lead}`,
 };
 
@@ -25,10 +25,10 @@ export async function generateMetadata() {
 }
 
 /**
- * SkinCeuticals at the clinic. For someone new to skincare (Nov 2026): the three jobs of a routine, why an
- * antioxidant serum goes under sunscreen (animated), a routine builder from our regimens, how to apply and the vitamin
- * C serums compared. Then every retail product we sell, with suggested retail prices and our sales disclosure.
- * Nothing is sold online.
+ * Skincare at the clinic, brand agnostic (Dec 2026): no brand names, product names or prices. For someone new to
+ * skincare (Nov 2026): the three jobs of a routine, why an antioxidant serum goes under sunscreen (animated), a
+ * routine builder from our regimens, how to apply and the vitamin C serums compared. Then every kind of product we
+ * carry and our sales disclosure. Nothing is sold online.
  */
 export default function SkincarePage() {
   const div = divisions.aesthetics;

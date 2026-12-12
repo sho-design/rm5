@@ -342,7 +342,7 @@ export const menWeek = {
   ],
 };
 
-/** A no-fuss routine: three SkinCeuticals products (ids in skincare.ts), suggested retail. */
+/** A no-fuss routine: three product types (ids in skincare.ts), no brands or prices (Dec 2026). */
 export const menRoutine = {
   eyebrow: draft("Three products, two minutes"),
   title: draft("A routine that doesn’t take over your bathroom."),
@@ -351,23 +351,22 @@ export const menRoutine = {
   ),
   items: [
     {
-      id: "simply-clean",
+      id: "gel-cleanser",
       when: draft("Morning and night"),
       role: draft("Washes off oil, sweat and sunscreen."),
     },
     {
-      id: "phloretin-cf",
+      id: "vitc-oily",
       when: draft("Morning"),
       role: draft("Vitamin C serum. A few drops after you wash or shave."),
     },
     {
-      id: "sheer-physical",
+      id: "sunscreen-matte",
       when: draft("Morning, last step"),
       role: draft("Mineral SPF 50 with a matte finish, no white shine."),
     },
   ],
-  total: draft("Total, HST extra"),
-  note: draft("Suggested retail prices. Ask at any visit."),
+  note: draft("Ask at any visit. Your nurse gives you prices, plus HST."),
   more: { t: draft("See all the skincare we carry"), page: routes.aesSkincare },
 };
 

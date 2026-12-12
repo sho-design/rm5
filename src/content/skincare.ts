@@ -1,24 +1,22 @@
 import { draft } from "./review";
 
 /*
- * SkinCeuticals retail products the clinic sells, from the SkinCeuticals price list effective July 2, 2026. Prices are
- * the suggested retail price (SRP), which the clinic confirmed it charges (2026-11-10); HST is extra. Professional
- * sizes (the "PRO" section) are for in-clinic use and are not listed. Net (wholesale) prices are never shown.
+ * Home skincare the clinic carries, by type (Dec 2026: the page is brand agnostic at the clinic's request, so no brand
+ * names, product names, sizes or prices). Names say what each product is, in plain words. Your nurse recommends a
+ * product and gives its price at the visit.
  *
- * Descriptions are plain statements of what each product is and who it is usually for, written by us. They avoid the
- * brand's results claims. All are draft until the clinic checks them against what it stocks. Where we were not sure
- * what a product is, `d` is left out and the card asks people to ask a nurse.
+ * Descriptions are plain statements of what each product is and who it is usually for, written by us, with no results
+ * claims. All are draft until the clinic checks them against what it stocks.
  *
  * Photos: drop a square WebP named after the product id into public/images/skincare/ (for example
- * public/images/skincare/ce-ferulic.webp) and the page picks it up on the next build. Use the official images from
- * the SkinCeuticals retailer asset portal or the clinic's own photos.
+ * public/images/skincare/vitc-dry.webp) and the page picks it up on the next build. Use unbranded photos only.
  */
 
 export type SkinGroup = "cleanse" | "prevent" | "correct" | "moisturize" | "protect";
 export type SkinShape = "dropper" | "tube" | "jar" | "bottle" | "pump";
 /** Skin types a product usually suits; "all" shows under every filter, and an empty list only under All. */
 export type SkinType = "all" | "oily" | "dry" | "sensitive" | "acne" | "mature";
-export type SkinProduct = { id: string; name: string; size: string; srp: number; group: SkinGroup; shape: SkinShape; skin: SkinType[]; d?: string };
+export type SkinProduct = { id: string; name: string; group: SkinGroup; shape: SkinShape; skin: SkinType[]; d?: string };
 
 /** The skin type filter on the skincare page, in order; the first shows everything. */
 export const skinFilters: { k: "any" | Exclude<SkinType, "all">; t: string }[] = [
@@ -40,56 +38,53 @@ export const skinGroups: Record<SkinGroup, { t: string; d: string }> = {
 
 export const skinProducts: SkinProduct[] = [
   // Cleanse and tone
-  { id: "simply-clean", skin: ["oily"], name: "Simply Clean", size: "200 ml", srp: 65, group: "cleanse", shape: "pump", d: draft("A gel cleanser with hydroxy acids for combination and oily skin.") },
-  { id: "gentle-cleanser", skin: ["dry", "sensitive", "mature"], name: "Gentle Cleanser", size: "190 ml", srp: 65, group: "cleanse", shape: "pump", d: draft("A creamy, soap-free cleanser for dry and sensitive skin.") },
-  { id: "lha-cleansing-gel", skin: ["oily", "acne"], name: "LHA Cleansing Gel", size: "240 ml", srp: 68, group: "cleanse", shape: "pump", d: draft("A gel cleanser with LHA, salicylic and glycolic acids for oily and acne-prone skin.") },
-  { id: "soothing-cleanser", skin: ["sensitive", "dry"], name: "Soothing Cleanser", size: "150 ml", srp: 65, group: "cleanse", shape: "tube", d: draft("A cream cleanser for dry, sensitive or easily irritated skin.") },
-  { id: "microexfoliant", skin: ["all"], name: "Microexfoliant", size: "150 ml", srp: 62, group: "cleanse", shape: "tube", d: draft("A gentle exfoliating cleanser with fine particles.") },
-  { id: "equalizing-toner", skin: ["all"], name: "Equalizing Toner", size: "200 ml", srp: 65, group: "cleanse", shape: "bottle", d: draft("An alcohol-free toner with botanical extracts for most skin types.") },
-  { id: "lha-toner", skin: ["oily", "acne"], name: "LHA Toner", size: "200 ml", srp: 65, group: "cleanse", shape: "bottle", d: draft("A toner with LHA and glycolic acid for oily and acne-prone skin.") },
+  { id: "gel-cleanser", skin: ["oily"], name: draft("Gel cleanser"), group: "cleanse", shape: "pump", d: draft("A gel cleanser with hydroxy acids for combination and oily skin.") },
+  { id: "gentle-cleanser", skin: ["dry", "sensitive", "mature"], name: draft("Gentle cream cleanser"), group: "cleanse", shape: "pump", d: draft("A creamy, soap-free cleanser for dry and sensitive skin.") },
+  { id: "clarifying-cleanser", skin: ["oily", "acne"], name: draft("Clarifying gel cleanser"), group: "cleanse", shape: "pump", d: draft("A gel cleanser with LHA, salicylic and glycolic acids for oily and acne-prone skin.") },
+  { id: "soothing-cleanser", skin: ["sensitive", "dry"], name: draft("Soothing cream cleanser"), group: "cleanse", shape: "tube", d: draft("A cream cleanser for dry, sensitive or easily irritated skin.") },
+  { id: "exfoliating-cleanser", skin: ["all"], name: draft("Exfoliating cleanser"), group: "cleanse", shape: "tube", d: draft("A gentle exfoliating cleanser with fine particles.") },
+  { id: "toner", skin: ["all"], name: draft("Alcohol-free toner"), group: "cleanse", shape: "bottle", d: draft("An alcohol-free toner with botanical extracts for most skin types.") },
+  { id: "clarifying-toner", skin: ["oily", "acne"], name: draft("Clarifying toner"), group: "cleanse", shape: "bottle", d: draft("A toner with LHA and glycolic acid for oily and acne-prone skin.") },
   // Prevent
-  { id: "ce-ferulic", skin: ["dry", "mature"], name: "CE Ferulic", size: "30 ml", srp: 230, group: "prevent", shape: "dropper", d: draft("A vitamin C serum with vitamin E and ferulic acid, for normal to dry skin.") },
-  { id: "phloretin-cf", skin: ["oily"], name: "Phloretin CF", size: "30 ml", srp: 230, group: "prevent", shape: "dropper", d: draft("A vitamin C serum with phloretin and ferulic acid, for normal to oily skin.") },
-  { id: "silymarin-cf", skin: ["oily", "acne"], name: "Silymarin CF", size: "30 ml", srp: 230, group: "prevent", shape: "dropper", d: draft("A vitamin C serum with silymarin and salicylic acid, for oily and acne-prone skin.") },
-  { id: "serum-10-aox", skin: ["sensitive"], name: "Serum 10 AOX+", size: "30 ml", srp: 135, group: "prevent", shape: "dropper", d: draft("A 10% vitamin C serum for sensitive skin or a first vitamin C.") },
-  { id: "resveratrol-be", skin: ["mature"], name: "Resveratrol B E", size: "30 ml", srp: 230, group: "prevent", shape: "dropper", d: draft("An antioxidant serum with resveratrol and baicalin, used at night.") },
-  { id: "aox-eye", skin: ["all"], name: "AOX+ Eye", size: "15 ml", srp: 135, group: "prevent", shape: "tube", d: draft("An antioxidant gel for the skin around the eyes.") },
+  { id: "vitc-dry", skin: ["dry", "mature"], name: draft("Vitamin C serum, normal to dry skin"), group: "prevent", shape: "dropper", d: draft("A vitamin C serum with vitamin E and ferulic acid, for normal to dry skin.") },
+  { id: "vitc-oily", skin: ["oily"], name: draft("Vitamin C serum, normal to oily skin"), group: "prevent", shape: "dropper", d: draft("A vitamin C serum with phloretin and ferulic acid, for normal to oily skin.") },
+  { id: "vitc-acne", skin: ["oily", "acne"], name: draft("Vitamin C serum, oily and acne-prone skin"), group: "prevent", shape: "dropper", d: draft("A vitamin C serum with silymarin and salicylic acid, for oily and acne-prone skin.") },
+  { id: "vitc-gentle", skin: ["sensitive"], name: draft("Gentle vitamin C serum"), group: "prevent", shape: "dropper", d: draft("A 10% vitamin C serum for sensitive skin or a first vitamin C.") },
+  { id: "night-antioxidant", skin: ["mature"], name: draft("Night antioxidant serum"), group: "prevent", shape: "dropper", d: draft("An antioxidant serum with resveratrol and baicalin, used at night.") },
+  { id: "antioxidant-eye", skin: ["all"], name: draft("Antioxidant eye gel"), group: "prevent", shape: "tube", d: draft("An antioxidant gel for the skin around the eyes.") },
   // Correct
-  { id: "tnxa-shot", skin: ["all"], name: "TNXA-Shot Discoloration Defense", size: "30 ml", srp: 170, group: "correct", shape: "dropper", d: draft("A serum with tranexamic acid for uneven skin tone and dark spots.") },
-  { id: "ha-intensifier", skin: ["all"], name: "H.A. Intensifier Multi-Glycan", size: "30 ml", srp: 175, group: "correct", shape: "dropper", d: draft("A hyaluronic acid serum for hydration.") },
-  { id: "retinol-03", skin: ["mature"], name: "Retinol 0.3", size: "30 ml", srp: 110, group: "correct", shape: "tube", d: draft("A 0.3% retinol cream for people new to retinol. Used at night.") },
-  { id: "retinol-05", skin: ["mature"], name: "Retinol 0.5", size: "30 ml", srp: 120, group: "correct", shape: "tube", d: draft("A 0.5% retinol cream for people who already use retinol.") },
-  { id: "retinol-10", skin: ["mature"], name: "Retinol 1.0", size: "30 ml", srp: 130, group: "correct", shape: "tube", d: draft("A 1.0% retinol cream for experienced retinol users.") },
-  { id: "lha-serum", skin: ["acne", "oily"], name: "LHA Serum", size: "30 ml", srp: 145, group: "correct", shape: "dropper", d: draft("A serum with LHA, salicylic and glycolic acids for acne-prone skin.") },
-  { id: "phyto-corrective-gel", skin: ["sensitive"], name: "Phyto Corrective Gel", size: "30 ml", srp: 115, group: "correct", shape: "dropper", d: draft("A light botanical gel for redness-prone and sensitive skin.") },
-  { id: "phyto-a", skin: ["oily", "sensitive"], name: "Phyto A+", size: "30 ml", srp: 155, group: "correct", shape: "pump", d: draft("A light moisturizer with azelaic acid for oily, redness-prone skin.") },
-  { id: "phyto-mist", skin: ["sensitive"], name: "Phyto Mist", size: "50 ml", srp: 100, group: "correct", shape: "bottle", d: draft("A facial mist with botanical extracts for sensitive skin.") },
-  { id: "phyto-mask", skin: ["sensitive"], name: "Phyto Mask", size: "60 ml", srp: 100, group: "correct", shape: "tube", d: draft("A cooling botanical mask for skin that feels irritated or flushed.") },
-  { id: "clarifying-clay-masque", skin: ["oily", "acne"], name: "Clarifying Clay Masque", size: "60 ml", srp: 90, group: "correct", shape: "tube", d: draft("A clay mask with hydroxy acids for oily skin and congested pores.") },
-  { id: "epidermal-repair", skin: ["sensitive", "dry"], name: "Epidermal Repair", size: "40 ml", srp: 105, group: "correct", shape: "bottle", d: draft("A calming moisturizer for sensitive skin, often used after a procedure.") },
-  { id: "retexturing-activator", skin: ["dry"], name: "Retexturing Activator", size: "30 ml", srp: 125, group: "correct", shape: "dropper", d: draft("A hydrating serum for skin that feels rough.") },
-  { id: "cell-cycle-catalyst", skin: ["all"], name: "Cell Cycle Catalyst", size: "30 ml", srp: 145, group: "correct", shape: "dropper", d: draft("A resurfacing serum for dull-looking skin.") },
-  { id: "metacell-b3", skin: ["mature"], name: "Metacell B3", size: "50 ml", srp: 160, group: "correct", shape: "pump", d: draft("A daily moisturizer with niacinamide.") },
-  { id: "p-tiox", skin: ["mature"], name: "P-Tiox", size: "30 ml", srp: 200, group: "correct", shape: "dropper", d: draft("A peptide serum for lines from facial expressions.") },
-  { id: "p-tiox-cream", skin: ["mature", "dry"], name: "P-Tiox Cream", size: "48 ml", srp: 225, group: "correct", shape: "jar", d: draft("The cream version of P-Tiox, for drier skin.") },
-  { id: "triple-lipid-restore", skin: ["dry", "mature"], name: "Triple Lipid Restore", size: "50 ml", srp: 195, group: "correct", shape: "jar", d: draft("A rich cream with ceramides, cholesterol and fatty acids for dry, mature skin.") },
-  { id: "advanced-rgn-6", skin: [], name: "Advanced RGN-6", size: "50 ml", srp: 255, group: "correct", shape: "jar" },
-  { id: "advanced-sili-gel", skin: [], name: "Advanced Sili-gel", size: "30 ml", srp: 150, group: "correct", shape: "tube" },
-  { id: "age-interrupter-advanced", skin: ["mature", "dry"], name: "A.G.E. Interrupter Advanced", size: "48 ml", srp: 240, group: "correct", shape: "jar", d: draft("A rich cream for mature skin.") },
-  { id: "age-ultra-serum", skin: [], name: "A.G.E. Ultra Serum", size: "30 ml", srp: 215, group: "correct", shape: "dropper" },
-  { id: "age-advanced-eye", skin: ["mature"], name: "A.G.E. Advanced Eye", size: "15 ml", srp: 155, group: "correct", shape: "jar", d: draft("An eye cream for mature skin around the eyes.") },
-  { id: "eye-balm", skin: ["dry"], name: "Eye Balm", size: "15 g", srp: 115, group: "correct", shape: "jar", d: draft("A rich eye cream for dry skin around the eyes.") },
-  { id: "tripeptide-r-neck", skin: ["mature"], name: "Tripeptide-R Neck", size: "50 ml", srp: 175, group: "correct", shape: "jar", d: draft("A cream for the neck and chest.") },
-  { id: "antioxidant-lip-repair", skin: ["all"], name: "Antioxidant Lip Repair", size: "10 ml", srp: 65, group: "correct", shape: "tube", d: draft("An antioxidant treatment for dry lips.") },
+  { id: "tone-serum", skin: ["all"], name: draft("Tone serum"), group: "correct", shape: "dropper", d: draft("A serum with tranexamic acid for uneven skin tone and dark spots.") },
+  { id: "ha-serum", skin: ["all"], name: draft("Hyaluronic acid serum"), group: "correct", shape: "dropper", d: draft("A hyaluronic acid serum for hydration.") },
+  { id: "retinol-03", skin: ["mature"], name: draft("Retinol cream 0.3%"), group: "correct", shape: "tube", d: draft("A 0.3% retinol cream for people new to retinol. Used at night.") },
+  { id: "retinol-05", skin: ["mature"], name: draft("Retinol cream 0.5%"), group: "correct", shape: "tube", d: draft("A 0.5% retinol cream for people who already use retinol.") },
+  { id: "retinol-10", skin: ["mature"], name: draft("Retinol cream 1.0%"), group: "correct", shape: "tube", d: draft("A 1.0% retinol cream for experienced retinol users.") },
+  { id: "pore-serum", skin: ["acne", "oily"], name: draft("Clarifying pore serum"), group: "correct", shape: "dropper", d: draft("A serum with LHA, salicylic and glycolic acids for acne-prone skin.") },
+  { id: "calming-gel", skin: ["sensitive"], name: draft("Calming botanical gel"), group: "correct", shape: "dropper", d: draft("A light botanical gel for redness-prone and sensitive skin.") },
+  { id: "azelaic-moisturizer", skin: ["oily", "sensitive"], name: draft("Azelaic acid moisturizer"), group: "correct", shape: "pump", d: draft("A light moisturizer with azelaic acid for oily, redness-prone skin.") },
+  { id: "calming-mist", skin: ["sensitive"], name: draft("Calming facial mist"), group: "correct", shape: "bottle", d: draft("A facial mist with botanical extracts for sensitive skin.") },
+  { id: "calming-mask", skin: ["sensitive"], name: draft("Cooling calming mask"), group: "correct", shape: "tube", d: draft("A cooling botanical mask for skin that feels irritated or flushed.") },
+  { id: "clay-mask", skin: ["oily", "acne"], name: draft("Clay mask"), group: "correct", shape: "tube", d: draft("A clay mask with hydroxy acids for oily skin and congested pores.") },
+  { id: "recovery-moisturizer", skin: ["sensitive", "dry"], name: draft("Recovery moisturizer"), group: "correct", shape: "bottle", d: draft("A calming moisturizer for sensitive skin, often used after a procedure.") },
+  { id: "smoothing-serum", skin: ["dry"], name: draft("Smoothing serum"), group: "correct", shape: "dropper", d: draft("A hydrating serum for skin that feels rough.") },
+  { id: "resurfacing-serum", skin: ["all"], name: draft("Resurfacing serum"), group: "correct", shape: "dropper", d: draft("A resurfacing serum for dull-looking skin.") },
+  { id: "niacinamide-moisturizer", skin: ["mature"], name: draft("Niacinamide moisturizer"), group: "correct", shape: "pump", d: draft("A daily moisturizer with niacinamide.") },
+  { id: "peptide-serum", skin: ["mature"], name: draft("Peptide serum"), group: "correct", shape: "dropper", d: draft("A peptide serum for lines from facial expressions.") },
+  { id: "peptide-cream", skin: ["mature", "dry"], name: draft("Peptide cream"), group: "correct", shape: "jar", d: draft("A peptide cream for lines from facial expressions, for drier skin.") },
+  { id: "barrier-cream", skin: ["dry", "mature"], name: draft("Barrier repair cream"), group: "correct", shape: "jar", d: draft("A rich cream with ceramides, cholesterol and fatty acids for dry, mature skin.") },
+  { id: "rich-cream", skin: ["mature", "dry"], name: draft("Rich cream for mature skin"), group: "correct", shape: "jar", d: draft("A rich cream for mature skin.") },
+  { id: "mature-eye-cream", skin: ["mature"], name: draft("Eye cream for mature skin"), group: "correct", shape: "jar", d: draft("An eye cream for mature skin around the eyes.") },
+  { id: "eye-balm", skin: ["dry"], name: draft("Rich eye balm"), group: "correct", shape: "jar", d: draft("A rich eye cream for dry skin around the eyes.") },
+  { id: "neck-cream", skin: ["mature"], name: draft("Neck and chest cream"), group: "correct", shape: "jar", d: draft("A cream for the neck and chest.") },
+  { id: "lip-treatment", skin: ["all"], name: draft("Antioxidant lip treatment"), group: "correct", shape: "tube", d: draft("An antioxidant treatment for dry lips.") },
   // Moisturize
-  { id: "emollience", skin: ["dry"], name: "Emollience", size: "60 ml", srp: 110, group: "moisturize", shape: "tube", d: draft("A moisturizer for normal to dry skin.") },
-  { id: "daily-moisture", skin: ["oily"], name: "Daily Moisture", size: "60 ml", srp: 110, group: "moisturize", shape: "tube", d: draft("A light, oil-free moisturizer for normal to oily skin.") },
-  { id: "hydrating-b5-gel", skin: ["all"], name: "Hydrating B5 Gel", size: "30 ml", srp: 125, group: "moisturize", shape: "dropper", d: draft("An oil-free gel with hyaluronic acid and vitamin B5.") },
-  { id: "hydrating-b5-masque", skin: ["all"], name: "Hydrating B5 Masque", size: "75 ml", srp: 90, group: "moisturize", shape: "tube", d: draft("A hydrating gel mask with vitamin B5.") },
+  { id: "moisturizer-dry", skin: ["dry"], name: draft("Moisturizer, normal to dry skin"), group: "moisturize", shape: "tube", d: draft("A moisturizer for normal to dry skin.") },
+  { id: "moisturizer-oily", skin: ["oily"], name: draft("Oil-free moisturizer"), group: "moisturize", shape: "tube", d: draft("A light, oil-free moisturizer for normal to oily skin.") },
+  { id: "hydrating-gel", skin: ["all"], name: draft("Hydrating gel"), group: "moisturize", shape: "dropper", d: draft("An oil-free gel with hyaluronic acid and vitamin B5.") },
+  { id: "hydrating-mask", skin: ["all"], name: draft("Hydrating gel mask"), group: "moisturize", shape: "tube", d: draft("A hydrating gel mask with vitamin B5.") },
   // Protect
-  { id: "physical-fusion", skin: ["all"], name: "Physical Fusion UV Defense SPF 50", size: "50 ml", srp: 68, group: "protect", shape: "tube", d: draft("A tinted mineral sunscreen for daily use.") },
-  { id: "sheer-physical", skin: ["oily"], name: "Sheer Physical UV Defense SPF 50", size: "50 ml", srp: 68, group: "protect", shape: "tube", d: draft("An untinted mineral sunscreen with a matte finish.") },
-  { id: "clear-daily-soothing", skin: ["sensitive", "oily", "acne"], name: "Clear Daily Soothing UV Defense SPF 50", size: "30 ml", srp: 65, group: "protect", shape: "tube", d: draft("A light sunscreen for sensitive, redness-prone or oily skin.") },
+  { id: "sunscreen-tinted", skin: ["all"], name: draft("Tinted mineral sunscreen SPF 50"), group: "protect", shape: "tube", d: draft("A tinted mineral sunscreen for daily use.") },
+  { id: "sunscreen-matte", skin: ["oily"], name: draft("Matte mineral sunscreen SPF 50"), group: "protect", shape: "tube", d: draft("An untinted mineral sunscreen with a matte finish.") },
+  { id: "sunscreen-sensitive", skin: ["sensitive", "oily", "acne"], name: draft("Light sunscreen SPF 50"), group: "protect", shape: "tube", d: draft("A light sunscreen for sensitive, redness-prone or oily skin.") },
 ];
 
 export const skinProduct = (id: string): SkinProduct => {
@@ -100,14 +95,13 @@ export const skinProduct = (id: string): SkinProduct => {
 
 export const skincareCopy = {
   eyebrow: draft("Skincare we carry"),
-  title: draft("SkinCeuticals, chosen with you."),
+  title: draft("Skincare, chosen with you."),
   lead: draft(
-    "These are the SkinCeuticals products we sell at the clinic. Your nurse can help you pick what suits your skin and your treatment plan. Prices are SkinCeuticals suggested retail, HST extra.",
+    "These are the kinds of products we carry at the clinic. Your nurse can help you pick what suits your skin and your treatment plan, and gives you prices at your visit.",
   ),
   buyTitle: draft("How to buy"),
-  buy: draft("Ask at any visit, or call us to check what is in stock. We do not sell online."),
+  buy: draft("Ask at any visit, or call us to check what is in stock. Your nurse gives you prices, plus HST. We do not sell online."),
   noDesc: draft("Ask our nurses about this product."),
-  plusHst: draft("plus HST"),
   photoSoon: draft("Photo coming soon"),
   inRegimen: draft("In the regimen"),
   regimensLink: draft("See the regimens"),
@@ -117,7 +111,7 @@ export const skincareCopy = {
   showing: (n: number, type: string) => draft(`${n} products for ${type.toLowerCase()} skin`),
   showingAll: (n: number) => draft(`All ${n} products`),
   note: draft("We sell these products and earn from their sale. Buying them is never a condition of treatment. Stock can vary, so call before you come in for one product."),
-  photoAlt: (name: string) => draft(`${name}, SkinCeuticals`),
+  photoAlt: (name: string) => draft(name),
   seeAll: draft("See all the skincare we carry"),
   bookConsult: draft("Book a complimentary consult"),
   bandSub: draft("A consult starts with screening. If a product or treatment is not right for you, we say so and suggest what is."),
