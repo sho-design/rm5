@@ -854,4 +854,4 @@ At the clinic's request, the Skincare we carry page no longer names a brand. Cha
 - The vitamin C table now reads by skin type and what each serum is.
 - Page title, search entries and the aesthetics service card no longer name the brand. Vietnamese regimens got Vietnamese product names (draft, for the clinician's review).
 
-Still naming the brand elsewhere, not changed: the treatment menu (skin health family, facials and the brands list), the facials page, the men's peel option and the Vietnamese "Kế hoạch chăm sóc da" card.
+Follow-up (2026-12-26, clinic asked): the treatment menu, the tools strip, the facials page, the men's peel option and the Vietnamese "Kế hoạch chăm sóc da" card no longer name the brand either. Device and filler brands (HydraFacial, PicoSure and so on) are unchanged.

@@ -169,7 +169,7 @@ export const menConcerns: MenConcern[] = [
       { t: draft("PicoSure"), d: draft("A picosecond laser for pigment.") },
       {
         t: draft("Medical peel"),
-        d: draft("A SkinCeuticals peel, chosen for your skin."),
+        d: draft("A medical-grade peel, chosen for your skin."),
       },
     ],
     downtime: draft("A day or two of redness."),

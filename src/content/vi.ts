@@ -283,7 +283,7 @@ export const viAesthetics = {
     { k: "energy", t: draft("Laser và sóng cao tần"), d: draft("Săn chắc da bằng sóng cao tần không kim (XERF), laser CO₂, PicoSure cho sắc tố và Clarity II, kể cả triệt lông.") },
     { k: "plasma", t: draft("Plasma và tổn thương da"), d: draft("PlexR Plus cho mí mắt không cần rạch, và loại bỏ mạch máu nhỏ, mụn thịt.") },
     { k: "facials", t: draft("Chăm sóc da mặt và peel"), d: draft("HydraFacial, peel y khoa và các dịch vụ thêm như đèn đỏ.") },
-    { k: "skin", t: draft("Kế hoạch chăm sóc da"), d: draft("Sản phẩm SkinCeuticals được kê theo da của bạn, xem lại khi da thay đổi.") },
+    { k: "skin", t: draft("Kế hoạch chăm sóc da"), d: draft("Sản phẩm chăm sóc da y khoa được kê theo da của bạn, xem lại khi da thay đổi.") },
   ],
   stepsTitle: draft("Cách bắt đầu."),
   steps: [

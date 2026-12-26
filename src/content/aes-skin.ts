@@ -47,7 +47,7 @@ export const skinLadder = {
           id: "hydrafacial",
           name: draft("HydraFacial"),
           d: draft(
-            "Cleanse, exfoliate, extract and hydrate, with a SkinCeuticals home routine.",
+            "Cleanse, exfoliate, extract and hydrate, with a home routine.",
           ),
           downtime: draft("None"),
           visits: draft("One visit, or part of a plan"),
@@ -72,7 +72,6 @@ export const skinLadder = {
         {
           id: "peel",
           name: draft("Medical peel"),
-          brand: "SkinCeuticals",
           d: draft(
             "A customised medical-grade peel, with a home routine to extend it.",
           ),
@@ -342,7 +341,7 @@ export const skinAftercare = {
   ],
   kitTitle: draft("The Recovery kit"),
   kitD: draft(
-    "A calming SkinCeuticals routine for the days and weeks after a treatment.",
+    "A calming home routine for the days and weeks after a treatment.",
   ),
   kitLink: draft("See the Recovery kit"),
 };

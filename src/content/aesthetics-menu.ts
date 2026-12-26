@@ -15,7 +15,7 @@ export const aesFamilies: Record<AesFamily, { t: string; d: string; color: strin
   energy: { t: draft("Energy and laser"), d: draft("RF skin tightening and laser: XERF, eCO₂, PicoSure and Clarity II."), color: "#F2B134" },
   plasma: { t: draft("Plasma and lesions"), d: draft("PlexR Plus plasma and removal of small vessels and lesions."), color: "#6FB4E8" },
   facials: { t: draft("Facials and peels"), d: draft("HydraFacial, medical peels and prep facials, in a clinical setting."), color: "#7FC8A9" },
-  skin: { t: draft("Skin health"), d: draft("SkinCeuticals medical-grade actives, prescribed and reviewed."), color: "#9BB0C9" },
+  skin: { t: draft("Skin health"), d: draft("Medical-grade skincare, prescribed and reviewed."), color: "#9BB0C9" },
 };
 
 export type AesConcern = "lines" | "volume" | "texture" | "acne" | "pigment" | "redness" | "laxity" | "hair" | "aging";
@@ -192,7 +192,7 @@ export const aesTreatments: AesTreatment[] = [
     family: "facials",
     brand: "HydraFacial",
     name: draft("Hydradermabrasion facial"),
-    d: draft("Cleanse, exfoliate, extract and hydrate in a medical setting, with a SkinCeuticals home routine."),
+    d: draft("Cleanse, exfoliate, extract and hydrate in a medical setting, with a home routine."),
     sessions: [{ t: draft("Signature"), mins: 75 }, { t: draft("Deluxe, with a targeted booster") }],
     concerns: ["texture", "acne"],
     downtime: 0,
@@ -200,7 +200,6 @@ export const aesTreatments: AesTreatment[] = [
   {
     id: "peel",
     family: "facials",
-    brand: "SkinCeuticals",
     name: draft("Medical peel"),
     d: draft("A customised medical-grade peel, with a home routine to extend it."),
     sessions: [{ t: draft("Peel"), mins: 60 }],
@@ -219,7 +218,6 @@ export const aesTreatments: AesTreatment[] = [
   {
     id: "skinplan",
     family: "skin",
-    brand: "SkinCeuticals",
     name: draft("Skin health plan"),
     d: draft("A prescribed home routine for every treatment plan, with products sold separately, reviewed as your skin changes."),
     concerns: ["pigment", "texture", "redness", "acne", "aging"],
@@ -346,13 +344,12 @@ export const aesCopy = {
   menuLeadAll: draft("Every treatment we offer, with how long it takes. Your price is given in writing at a complimentary consult."),
   menuNote: draft("Elective, not covered by OHIP. Receipts provided."),
   toolsTitle: draft("The tools we use"),
-  tools: ["SkinCeuticals", "HydraFacial", "PicoSure", "Clarity II", "XERF", "eCO₂", "Stylage", "Radiesse", "PlexR Plus", "Healite II"],
+  tools: ["HydraFacial", "PicoSure", "Clarity II", "XERF", "eCO₂", "Stylage", "Radiesse", "PlexR Plus", "Healite II"],
   toolsLead: draft("The devices and products behind our treatments."),
   toolsPause: draft("Pause"),
   toolsPlay: draft("Play"),
   /** What each tool is, in a few words, and the menu family it opens. Logos go in public/images/brands/<slug>.(svg|png|webp). */
   toolsDetail: [
-    { name: "SkinCeuticals", slug: "skinceuticals", what: draft("Medical-grade skincare"), family: "skin" },
     { name: "HydraFacial", slug: "hydrafacial", what: draft("Cleanse, exfoliate and hydrate facial"), family: "facials" },
     { name: "PicoSure", slug: "picosure", what: draft("Picosecond laser"), family: "energy" },
     { name: "Clarity II", slug: "clarity-ii", what: draft("Dual-wavelength laser"), family: "energy" },
