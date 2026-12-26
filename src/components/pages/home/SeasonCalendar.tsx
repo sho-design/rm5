@@ -1,5 +1,6 @@
 import { calendar, calendarClosureDot, calendarDots, monthShort, seasons } from "@/content/home";
-import { site } from "@/content/site";
+import { upcomingClosures } from "@/lib/holidays";
+import { torontoNow } from "@/lib/hours";
 import { Button, Section, SmartLink } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
@@ -10,6 +11,7 @@ import { cn } from "@/lib/cn";
  */
 export function SeasonCalendar({ month }: { month: number }) {
   const season = seasons.find((s) => s.months.includes(month)) ?? seasons[0];
+  const closures = upcomingClosures(torontoNow(), 3).map(({ name, date }) => `${monthShort[date.getMonth()]} ${date.getDate()} (${name})`);
   const months = [0, 1, 2, 3].map((i) => (month + i) % 12);
 
   return (
@@ -58,7 +60,7 @@ export function SeasonCalendar({ month }: { month: number }) {
             );
           })}
         </ol>
-        <span className="text-[13px] text-muted">Clinic closures: {site.closures}</span>
+        <span className="text-[13px] text-muted">Clinic closures: Fridays, {closures.join(", ")}</span>
       </div>
     </Section>
   );

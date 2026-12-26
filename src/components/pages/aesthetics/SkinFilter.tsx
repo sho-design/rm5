@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ChipRow } from "@/components/ui";
+import { ChipRow, Display } from "@/components/ui";
 import { skinFilters, skincareCopy as c } from "@/content/skincare";
 
 /**
@@ -14,8 +14,11 @@ export function SkinFilter({ counts, children }: { counts: Record<string, number
   const f = skinFilters[i];
   return (
     <div className="rm-skin" data-skin={f.k}>
-      <div className="flex flex-col gap-2.5 px-4 pt-6 md:px-content">
-        <span className="text-[13px] font-semibold text-secondary" id="skin-filter-label">
+      <div className="flex flex-col gap-2.5 pb-4">
+        <Display size="xs" as="h2">
+          {c.listTitle}
+        </Display>
+        <span className="pt-2 text-[13px] font-semibold text-secondary" id="skin-filter-label">
           {c.filterLabel}
         </span>
         <ChipRow items={skinFilters.map((x) => x.t)} value={i} onChange={setI} ariaLabel={c.filterLabel} size="sm" scroll controls="skin-list" />
@@ -23,7 +26,7 @@ export function SkinFilter({ counts, children }: { counts: Record<string, number
           {f.k === "any" ? c.showingAll(counts.any) : c.showing(counts[f.k], f.t)}. {c.filterNote}
         </span>
       </div>
-      <div id="skin-list" role="tabpanel" aria-label={f.t}>
+      <div id="skin-list" role="tabpanel" aria-label={f.t} className="border-t border-border">
         {children}
       </div>
     </div>

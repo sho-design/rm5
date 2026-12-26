@@ -252,7 +252,7 @@ export const seriesPlanner = {
   eyebrow: draft("Plan a series"),
   title: draft("See when your visits would fall."),
   lead: draft(
-    "Pick a treatment and a first date. We space the visits the way your nurse usually would, and move any Friday to the Saturday, since the clinic is closed Fridays.",
+    "Pick a treatment and a first date. We space the visits the way your nurse usually would, and move any visit that lands on a Friday or a holiday to the next open day, since the clinic is closed then.",
   ),
   treatmentLabel: draft("Treatment"),
   visitsLabel: draft("Number of visits"),

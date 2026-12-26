@@ -10,6 +10,7 @@ import {
 } from "@/components/ui";
 import { seriesPlanner as c } from "@/content/aes-skin";
 import { torontoDate } from "@/lib/hours";
+import { closedUTC, nearestOpenUTC } from "@/lib/holidays";
 import { bookFor } from "@/lib/routes";
 import { cn } from "@/lib/cn";
 
@@ -32,11 +33,8 @@ const MON = [
 const fmt = (d: Date) =>
   `${WD[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${d.getUTCDate()}`;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-/** The clinic is closed Fridays: a visit that lands on one moves to the Saturday. */
-const open = (d: Date) =>
-  d.getUTCDay() === 5
-    ? { d: new Date(d.getTime() + DAY), moved: true }
-    : { d, moved: false };
+/** The clinic is closed Fridays and holidays: a visit that lands on one moves to the next open day. */
+const open = (d: Date) => ({ d: nearestOpenUTC(d, 1), moved: closedUTC(d) });
 
 /**
  * Plan a series (Nov 2026): pick a skin treatment, how many visits and a first date, and see roughly when each

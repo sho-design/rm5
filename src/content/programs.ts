@@ -222,7 +222,7 @@ export const eventPlan = {
   reason: (d: string) => draft(`Event ready program, event on ${d}`),
   reasonNoDate: draft("Event ready program"),
   cta: draft("Book a complimentary consult"),
-  fine: draft("A planning guide, not a booking. Single visits avoid Fridays, when the clinic is closed."),
+  fine: draft("A planning guide, not a booking. Single visits avoid Fridays and holidays, when the clinic is closed."),
   steps: [
     { k: "consult", t: draft("Consult and screening"), rel: draft("First"), from: 56, to: 1, d: draft("As early as you can. Your nurse confirms the plan."), color: "#9BB0C9" },
     { k: "hydra", t: "HydraFacial", rel: draft("About 6 weeks before"), from: 42, to: 35, d: draft("Cleanses and hydrates, no downtime."), color: "#E8A0A8" },

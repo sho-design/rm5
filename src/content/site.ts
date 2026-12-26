@@ -18,7 +18,6 @@ export const site = {
   description:
     "Family medicine, pain care, infusion therapy, aesthetics and rehab, under one physician-led standard of care. Care in English and Tiếng Việt.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://restorationmedical.ca",
-  closures: "Fridays, Thanksgiving (Oct 12), Dec 25 and 26, Jan 1",
   landAcknowledgement:
     "Information on this site is educational and is not medical advice. Elective services are not covered by OHIP. Restoration Medical is located on the traditional territory of the Anishinaabe, Haudenosaunee, and Wendat peoples, and the treaty lands of the Mississaugas of the Credit.",
 } as const;

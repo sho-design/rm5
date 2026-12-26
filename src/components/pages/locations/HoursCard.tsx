@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Dot } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { locationsCopy } from "@/content/about";
+import { holidayLocal } from "@/lib/holidays";
 import { openStatus, shortRange, torontoNow } from "@/lib/hours";
 
 /**
@@ -11,7 +12,7 @@ import { openStatus, shortRange, torontoNow } from "@/lib/hours";
  * status line, computed on the client so static pages never go stale.
  */
 export function HoursCard({ hours, live }: { hours: [string, string][]; live: boolean }) {
-  const [status, setStatus] = useState<{ text: string; open: boolean; today: number } | null>(null);
+  const [status, setStatus] = useState<{ text: string; open: boolean; today: number; holiday: string | null } | null>(null);
 
   useEffect(() => {
     if (!live) {
@@ -20,7 +21,7 @@ export function HoursCard({ hours, live }: { hours: [string, string][]; live: bo
     }
     const tick = () => {
       const now = torontoNow();
-      setStatus({ ...openStatus(now), today: (now.getDay() + 6) % 7 });
+      setStatus({ ...openStatus(now), today: (now.getDay() + 6) % 7, holiday: holidayLocal(now) });
     };
     tick();
     const id = window.setInterval(tick, 60_000);
@@ -47,7 +48,7 @@ export function HoursCard({ hours, live }: { hours: [string, string][]; live: bo
               {/* Bold alone did not mark today for a low-vision tester (round 25, Rosa). */}
               {today ? <span className="ml-2 rounded-chip bg-sun px-2 py-0.5 text-[13px] font-semibold text-ink">{locationsCopy.today}</span> : null}
             </span>
-            <span className={cn("whitespace-nowrap text-right", today && t !== "Closed" ? "text-primary" : "text-muted")}>{shortRange(t)}</span>
+            <span className={cn("whitespace-nowrap text-right", today && t !== "Closed" && !status?.holiday ? "text-primary" : "text-muted")}>{today && status?.holiday ? `Closed, ${status.holiday}` : shortRange(t)}</span>
           </div>
         );
       })}

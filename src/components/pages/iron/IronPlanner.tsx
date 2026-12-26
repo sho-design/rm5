@@ -6,6 +6,7 @@ import { ironInfusionDays, ironPlanner as c } from "@/content/iron";
 import { Display, Eyebrow, Section, SmartLink } from "@/components/ui";
 import { Choice } from "@/components/pages/book/FormBits";
 import { bookFor } from "@/lib/routes";
+import { closedUTC } from "@/lib/holidays";
 import { cn } from "@/lib/cn";
 
 const DAY = 86400000;
@@ -26,8 +27,15 @@ function nextInfusionDays(from: Date, count: number): Date[] {
   const out: Date[] = [];
   for (let t = from.getTime() + 3 * DAY; out.length < count; t += DAY) {
     const d = new Date(t);
-    if (infusion(d)) out.push(d);
+    if (infusion(d) && !closedUTC(d)) out.push(d);
   }
+  return out;
+}
+
+/** A later visit that lands on a holiday moves to the next infusion day. */
+function openInfusionDay(d: Date): Date {
+  let out = d;
+  while (!infusion(out) || closedUTC(out)) out = new Date(out.getTime() + DAY);
   return out;
 }
 
@@ -47,7 +55,7 @@ export function IronPlanner() {
 
   const starts = useMemo(() => (today ? nextInfusionDays(today, 6) : []), [today]);
   const first = starts[start];
-  const visits = first ? Array.from({ length: n }, (_, i) => new Date(first.getTime() + i * (gap + 1) * 7 * DAY)) : [];
+  const visits = first ? Array.from({ length: n }, (_, i) => openInfusionDay(new Date(first.getTime() + i * (gap + 1) * 7 * DAY))) : [];
   const last = visits[n - 1];
   const labsFrom = last ? new Date(last.getTime() + 28 * DAY) : null;
   const labsTo = last ? new Date(last.getTime() + 56 * DAY) : null;

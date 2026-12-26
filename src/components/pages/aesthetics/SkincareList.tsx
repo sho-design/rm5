@@ -3,7 +3,6 @@ import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Display,
   Eyebrow,
   Section,
   SmartLink,
@@ -42,7 +41,7 @@ function Silhouette({ shape }: { shape: SkinShape }) {
   return (
     <svg
       viewBox="0 0 80 120"
-      className="h-[64px] w-auto text-lilac-text/45 sm:h-[120px]"
+      className="h-[44px] w-auto text-lilac-text/60"
       aria-hidden
     >
       {shape === "dropper" ? (
@@ -76,6 +75,7 @@ function Silhouette({ shape }: { shape: SkinShape }) {
   );
 }
 
+/** One compact row. The outline stands in for a photo without announcing a missing one. */
 function Product({ p }: { p: SkinProduct }) {
   const img = photoFor(p.id);
   const inRegimens = regimens.filter((r) => r.items.includes(p.id));
@@ -83,33 +83,20 @@ function Product({ p }: { p: SkinProduct }) {
     <li
       id={p.id}
       data-skin-types={p.skin.join(" ")}
-      className="flex scroll-mt-28 flex-row overflow-hidden rounded-card border border-border bg-card sm:flex-col"
+      className="flex scroll-mt-28 items-start gap-3.5 rounded-[16px] border border-border bg-card p-3.5"
     >
-      <div className="relative grid w-[96px] shrink-0 place-items-center bg-lilac-tint sm:aspect-[4/3] sm:w-auto">
+      <span className="relative grid h-[60px] w-[52px] shrink-0 place-items-center overflow-hidden rounded-[12px] bg-lilac-tint">
         {img ? (
-          <Image
-            src={img}
-            alt={c.photoAlt(p.name)}
-            fill
-            sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 96px"
-            className="object-contain p-2 sm:p-4"
-          />
+          <Image src={img} alt={c.photoAlt(p.name)} fill sizes="52px" className="object-contain p-1" />
         ) : (
-          <>
-            <Silhouette shape={p.shape} />
-            <span className="absolute inset-x-0 bottom-1.5 text-center text-[13px] font-semibold text-lilac-text sm:bottom-2.5 sm:text-[13px]">{c.photoSoon}</span>
-          </>
+          <Silhouette shape={p.shape} />
         )}
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:gap-2 sm:p-5">
-        <h3 className="font-display text-[19px] font-medium leading-[1.2] tracking-[-.01em]">
-          {p.name}
-        </h3>
-        <p className="pretty text-[14px] leading-[1.5] text-secondary">
-          {p.d ?? c.noDesc}
-        </p>
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <h3 className="text-[16px] font-semibold leading-[1.3]">{p.name}</h3>
+        <p className="pretty text-[14px] leading-[1.45] text-secondary">{p.d ?? c.noDesc}</p>
         {inRegimens.length ? (
-          <span className="mt-auto pt-1 text-[13px] text-muted">
+          <span className="text-[13px] text-muted">
             {c.inRegimen}:{" "}
             {inRegimens.map((r, i) => (
               <span key={r.k}>
@@ -126,64 +113,47 @@ function Product({ p }: { p: SkinProduct }) {
   );
 }
 
-/** Everything we carry, by type and grouped by the job it does, with a jump row and how to buy. No brands or prices. */
+const suits = (p: SkinProduct, k: string) => k === "any" || p.skin.includes("all") || p.skin.includes(k as SkinType);
+
+/** Everything we carry, by type and grouped by the job it does, folded by step (Dec 2026: the photo cards ran 15 phone screens),
+ * with how to buy. No brands or prices. */
 export function SkincareList() {
   // Products shown under each skin type filter: those tagged with it, plus those that suit all skin.
-  const counts: Record<string, number> = Object.fromEntries(
-    skinFilters.map((f) => [
-      f.k,
-      f.k === "any"
-        ? skinProducts.length
-        : skinProducts.filter(
-            (p) => p.skin.includes(f.k as SkinType) || p.skin.includes("all"),
-          ).length,
-    ]),
-  );
+  const countIn = (list: SkinProduct[]) => Object.fromEntries(skinFilters.map((f) => [f.k, list.filter((p) => suits(p, f.k)).length]));
   return (
     <>
-      <nav
-        aria-label={c.jump}
-        className="sticky top-[64px] z-20 border-b border-border bg-page/95 backdrop-blur md:top-[76px]"
-      >
-        <ul className="mx-auto flex w-full max-w-[1440px] gap-2 overflow-x-auto px-4 py-3 md:px-content">
-          {groups.map((g) => (
-            <li key={g} className="shrink-0">
-              <a
-                href={`#group-${g}`}
-                className="inline-flex rounded-chip border border-border bg-card px-3.5 py-1.5 text-[14px] font-semibold hover:bg-raised"
-              >
-                {skinGroups[g].t}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <SkinFilter counts={counts}>
-        {groups.map((g) => {
-          const list = skinProducts.filter((p) => p.group === g);
-          return (
-            <Section
-              key={g}
-              id={`group-${g}`}
-              className="flex scroll-mt-28 flex-col gap-5"
-            >
-              <div className="flex flex-col gap-1.5">
-                <Display size="xs" as="h2">
-                  {skinGroups[g].t}
-                </Display>
-                <p className="pretty text-[15px] text-secondary">
-                  {skinGroups[g].d}
-                </p>
-              </div>
-              <ul className="grid grid-cols-1 gap-card sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {list.map((p) => (
-                  <Product key={p.id} p={p} />
-                ))}
-              </ul>
-            </Section>
-          );
-        })}
-      </SkinFilter>
+      <Section id="products" className="scroll-mt-24">
+        <SkinFilter counts={countIn(skinProducts)}>
+          {groups.map((g, gi) => {
+            const list = skinProducts.filter((p) => p.group === g);
+            const n = countIn(list);
+            return (
+              <details key={g} id={`group-${g}`} open={gi === 0} className="group scroll-mt-28 border-b border-border">
+                <summary className="flex min-h-[72px] cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="font-display text-[22px] font-medium leading-[1.15] md:text-[26px]">{skinGroups[g].t}</span>
+                    <span className="pretty text-[14px] leading-[1.45] text-secondary">{skinGroups[g].d}</span>
+                  </span>
+                  {/* One count per skin type; CSS shows the one for the chosen type. */}
+                  {skinFilters.map((f) => (
+                    <span key={f.k} data-count-for={f.k} className="shrink-0 text-[14px] font-semibold tabular-nums text-muted">
+                      {n[f.k]}
+                      <span className="sr-only"> {c.countUnit}</span>
+                    </span>
+                  ))}
+                  <span aria-hidden className="w-4 text-center text-[20px] group-open:hidden">+</span>
+                  <span aria-hidden className="hidden w-4 text-center text-[20px] group-open:inline">−</span>
+                </summary>
+                <ul className="grid grid-cols-1 gap-2.5 pb-6 md:grid-cols-2 xl:grid-cols-3">
+                  {list.map((p) => (
+                    <Product key={p.id} p={p} />
+                  ))}
+                </ul>
+              </details>
+            );
+          })}
+        </SkinFilter>
+      </Section>
       <Section>
         <div className="flex flex-col gap-3 rounded-card bg-inverse p-6 text-on-inverse md:p-8">
           <Eyebrow tone="sun">{c.buyTitle}</Eyebrow>

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   Display,
   Eyebrow,
@@ -13,6 +13,7 @@ import {
   regimens,
 } from "@/content/programs";
 import { skinProduct } from "@/content/skincare";
+import { cn } from "@/lib/cn";
 import { bookFor, routes } from "@/lib/routes";
 
 /** The aesthetics programs: each a short, ordered list of treatments with a typical length, priced at the consult. */
@@ -202,16 +203,49 @@ export function CombinedPlans({
   );
 }
 
+/** The regimen's frame: a plain card, or one that opens on tap. */
+function RegimenCard({ fold, id, title, why, children }: { fold: boolean; id: string; title: string; why: string; children: ReactNode }) {
+  const head = (
+    <>
+      <h3 className="font-display text-[22px] font-medium leading-[1.15] lg:text-[24px]">{title}</h3>
+      {/* Who it is for, in plain words (Nov 2026: written for someone new to skincare). */}
+      <p className="pretty text-[15px] leading-[1.45] text-secondary">{why}</p>
+    </>
+  );
+  if (!fold)
+    return (
+      <li id={id} className="flex flex-col gap-4 rounded-card bg-lilac-tint p-6">
+        <div className="flex flex-col gap-1.5">{head}</div>
+        {children}
+      </li>
+    );
+  return (
+    <li>
+      <details id={id} className="group scroll-mt-24 rounded-card bg-lilac-tint">
+        <summary className="flex cursor-pointer list-none items-start gap-3 p-5 md:p-6 [&::-webkit-details-marker]:hidden">
+          <span className="flex flex-1 flex-col gap-1.5">{head}</span>
+          <span aria-hidden className="w-4 text-center text-[20px] leading-[1.3] group-open:hidden">+</span>
+          <span aria-hidden className="hidden w-4 text-center text-[20px] leading-[1.3] group-open:inline">−</span>
+        </summary>
+        <div className="flex flex-col gap-4 px-5 pb-5 md:px-6 md:pb-6">{children}</div>
+      </details>
+    </li>
+  );
+}
+
 /** Home regimens by product type, no brands or prices (Dec 2026). Used on Skincare we carry (and the Vietnamese aesthetics page). */
 export function SkinRegimens({
   list = regimens,
   c = programsCopy,
   seeAll = true,
+  fold = false,
 }: {
   list?: typeof regimens;
   c?: typeof programsCopy;
   /** Off on the skincare page itself, where the link pointed to the same page (round 31). */
   seeAll?: boolean;
+  /** Cards open on tap: used on the skincare page, where the routine builder above already shows each shelf. */
+  fold?: boolean;
 }) {
   return (
     <Section id="regimens" className="flex scroll-mt-24 flex-col gap-6">
@@ -222,22 +256,11 @@ export function SkinRegimens({
           {c.regLead}
         </p>
       </div>
-      <ul className="grid grid-cols-1 gap-card md:grid-cols-2 xl:grid-cols-3">
+      <ul className={cn("grid grid-cols-1 gap-card md:grid-cols-2 xl:grid-cols-3", fold && "items-start")}>
         {list.map((r) => {
           const items = r.items.map(skinProduct);
           return (
-            <li
-              key={r.k}
-              id={`regimen-${r.k}`}
-              className="flex flex-col gap-4 rounded-card bg-lilac-tint p-6"
-            >
-              <div className="flex flex-col gap-1.5">
-                <h3 className="font-display text-[22px] font-medium leading-[1.15] lg:text-[24px]">
-                  {r.t}
-                </h3>
-                {/* Who it is for, in plain words (Nov 2026: written for someone new to skincare). */}
-                <p className="pretty text-[15px] leading-[1.45] text-secondary">{r.why}</p>
-              </div>
+            <RegimenCard key={r.k} fold={fold} id={`regimen-${r.k}`} title={r.t} why={r.why}>
               <ul className="flex flex-col gap-2.5 text-[14px]">
                 {items.map((p) => (
                   <li key={p.id} className="flex flex-col gap-0.5">
@@ -310,7 +333,7 @@ export function SkinRegimens({
                     : r.pairs}
                 </span>
               </div>
-            </li>
+            </RegimenCard>
           );
         })}
       </ul>

@@ -399,6 +399,15 @@
   display: none;
 }
 
+/* Folded skincare groups: show the count for the chosen skin type only. */
+.rm-skin [data-count-for] { display: none; }
+.rm-skin[data-skin="any"] [data-count-for="any"],
+.rm-skin[data-skin="oily"] [data-count-for="oily"],
+.rm-skin[data-skin="dry"] [data-count-for="dry"],
+.rm-skin[data-skin="sensitive"] [data-count-for="sensitive"],
+.rm-skin[data-skin="acne"] [data-count-for="acne"],
+.rm-skin[data-skin="mature"] [data-count-for="mature"] { display: inline; }
+
 /* A card opened from search or a link (#vitc-dry, #regimen-aging) is outlined so it is easy to find (round 28). */
 [data-skin-types]:target,
 [id^="regimen-"]:target,

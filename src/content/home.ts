@@ -241,7 +241,7 @@ export const calendar: Record<number, CalendarItem[]> = {
   6: [{ label: "Summer hydration", page: "infusion" }, { label: "Kids camp forms", page: "family" }],
   7: [{ label: "Back-to-school checkups", page: "family" }, { label: "Sports physicals", page: "rehab" }],
   8: [{ label: "School and camp forms", page: "family" }, { label: "Fall wellness visits", page: "family" }],
-  9: [{ label: "Flu shots begin", page: "family" }, { label: "Thanksgiving closure Oct 12", page: null }],
+  9: [{ label: "Flu shots begin", page: "family" }, { label: "Closed Thanksgiving Monday", page: null }],
   10: [{ label: "Flu shots continue", page: "family" }, { label: "Winter pain prep", page: "pain" }],
   11: [{ label: "Holiday hours posted", page: "contact#clinics" }, { label: "Use benefits before year end", page: "rehab" }],
 };

@@ -855,3 +855,8 @@ At the clinic's request, the Skincare we carry page no longer names a brand. Cha
 - Page title, search entries and the aesthetics service card no longer name the brand. Vietnamese regimens got Vietnamese product names (draft, for the clinician's review).
 
 Follow-up (2026-12-26, clinic asked): the treatment menu, the tools strip, the facials page, the men's peel option and the Vietnamese "Kế hoạch chăm sóc da" card no longer name the brand either. Device and filler brands (HydraFacial, PicoSure and so on) are unchanged.
+
+## Holiday hours and shorter skincare page (2026-12-26)
+
+- **Holidays:** the open or closed status, booking calendar, hours table, women's health day and the iron, series and event planners now close on Ontario statutory holidays (`src/lib/holidays.ts`): New Year's Day, Family Day, Victoria Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day. Good Friday is already closed, as every Friday is. The home page lists the next three closures by itself. For the clinic to confirm: the holiday list, and whether another day is closed when a holiday falls on a weekend. One-off closures go in `extraClosures`.
+- **Skincare page:** products are compact rows folded by step, and the home regimens open on tap. "Photo coming soon" is gone. New wording: "Everything we carry, by step.", "Closed Thanksgiving Monday", and "a Friday or a holiday" in the series and event planners.

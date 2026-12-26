@@ -1,4 +1,5 @@
-import { openingHours, thornhillHours } from "@/content/site";
+import { thornhillHours } from "@/content/site";
+import { hoursOn } from "@/lib/holidays";
 import { nextWomensDays } from "@/content/womens-day";
 
 const torontoParts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" });
@@ -40,14 +41,15 @@ export function openStatus(now = torontoNow()): { text: string; open: boolean } 
   const di = (now.getDay() + 6) % 7; // Monday first
   const cur = now.getHours() * 60 + now.getMinutes();
   const today = thornhillHours[di][1];
-  if (today !== "Closed") {
+  if (hoursOn(now)) {
     const [o, c] = today.split(" to ");
     if (cur >= toMinutes(o) && cur < toMinutes(c)) return { text: `Thornhill open now until ${short(c)}`, open: true };
     if (cur < toMinutes(o)) return { text: `Thornhill closed, opens today at ${short(o)}`, open: false };
   }
-  for (let i = 1; i <= 7; i++) {
+  // Holidays count as closed (Boxing Day said "open now", Dec 2026).
+  for (let i = 1; i <= 10; i++) {
     const [d, v] = thornhillHours[(di + i) % 7];
-    if (v !== "Closed") return { text: `Thornhill closed, opens ${i === 1 ? "tomorrow" : d} at ${short(v.split(" to ")[0])}`, open: false };
+    if (hoursOn(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i))) return { text: `Thornhill closed, opens ${i === 1 ? "tomorrow" : d} at ${short(v.split(" to ")[0])}`, open: false };
   }
   return { text: "Thornhill", open: false };
 }
@@ -97,9 +99,9 @@ export interface BookingDay {
  */
 export function womensDayBookingDays(now = torontoNow(), count = 3): BookingDay[] {
   const nowHours = now.getHours() + now.getMinutes() / 60;
-  const h = openingHours[0];
   return nextWomensDays(now, count + 1)
     .map((d, i) => {
+      const h = hoursOn(d);
       const today = ymd(d) === ymd(now);
       let slots = h ? slotTimes(h[0], h[1]).filter((_, j) => (j * 5 + i * 3) % 6 !== 2) : [];
       if (today) slots = slots.filter((t) => t >= nowHours + 1);
@@ -115,7 +117,7 @@ export function bookingDays(now = torontoNow(), count = 7): BookingDay[] {
   const out: BookingDay[] = [];
   for (let i = 0; out.length < count && i <= count; i++) {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-    const h = openingHours[d.getDay()];
+    const h = hoursOn(d);
     let slots = h
       ? // Every open 20-minute start to closing (round 30: a cap of 12 hid Tuesday evenings and Sunday after 12:40pm).
         slotTimes(h[0], h[1]).filter((_, j) => (j * 7 + i * 3) % 5 !== 1)
@@ -143,12 +145,12 @@ const VI_DAYS = ["Chủ Nhật", "thứ Hai", "thứ Ba", "thứ Tư", "thứ N�
 /** The open-now status in Vietnamese, for the Vietnamese pages (draft wording, a fluent reviewer to confirm). */
 export function viOpenStatus(now = torontoNow()): { text: string; open: boolean } {
   const cur = now.getHours() + now.getMinutes() / 60;
-  const today = openingHours[now.getDay()];
+  const today = hoursOn(now);
   if (today && cur >= today[0] && cur < today[1]) return { text: `Đang mở cửa đến ${viTime(today[1])}`, open: true };
   if (today && cur < today[0]) return { text: `Đã đóng cửa, mở lại hôm nay lúc ${viTime(today[0])}`, open: false };
-  for (let i = 1; i <= 7; i++) {
+  for (let i = 1; i <= 10; i++) {
     const d = (now.getDay() + i) % 7;
-    const h = openingHours[d];
+    const h = hoursOn(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i));
     if (h) return { text: `Đã đóng cửa, mở lại ${i === 1 ? "ngày mai" : VI_DAYS[d]} lúc ${viTime(h[0])}`, open: false };
   }
   return { text: "", open: false };

@@ -1,3 +1,4 @@
+import { holidayLocal } from "@/lib/holidays";
 import { draft } from "./review";
 
 /**
@@ -27,14 +28,14 @@ export function lastSundayOf(year: number, month: number): Date {
 
 /**
  * The next `count` women's health days on or after `from` (a Toronto wall-clock
- * date). Today counts until the day is over.
+ * date). Today counts until the day is over. A last Sunday that is a holiday (Dec 26, 2027) is skipped.
  */
 export function nextWomensDays(from: Date, count: number): Date[] {
   const out: Date[] = [];
   const today = new Date(from.getFullYear(), from.getMonth(), from.getDate());
-  for (let m = 0; out.length < count && m < count + 2; m++) {
+  for (let m = 0; out.length < count && m < count + 3; m++) {
     const d = lastSundayOf(from.getFullYear(), from.getMonth() + m);
-    if (d >= today) out.push(d);
+    if (d >= today && !holidayLocal(d)) out.push(d);
   }
   return out;
 }

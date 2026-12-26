@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Display, Eyebrow, Section, SmartLink, TextLink } from "@/components/ui";
 import { eventPlan as c } from "@/content/programs";
 import { torontoDate } from "@/lib/hours";
+import { nearestOpenUTC } from "@/lib/holidays";
 import { bookFor } from "@/lib/routes";
 import { cn } from "@/lib/cn";
 
@@ -12,10 +13,10 @@ const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmt = (d: Date) => `${WD[d.getUTCDay()]} ${MON[d.getUTCMonth()]} ${d.getUTCDate()}`;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
-/** Fridays the clinic is closed: a single-day step moves to the Thursday before. */
-const open = (d: Date) => (d.getUTCDay() === 5 ? new Date(d.getTime() - DAY) : d);
-/** A window starting on a Friday (closed) starts on the Saturday instead (round 33). */
-const openFrom = (d: Date) => (d.getUTCDay() === 5 ? new Date(d.getTime() + DAY) : d);
+/** Fridays and holidays the clinic is closed: a single-day step moves to the open day before. */
+const open = (d: Date) => nearestOpenUTC(d, -1);
+/** A window starting on a closed day starts on the next open one instead (round 33). */
+const openFrom = (d: Date) => nearestOpenUTC(d, 1);
 
 /**
  * Event ready, from the event date back: pick the date and each step of the program lands on the calendar, with

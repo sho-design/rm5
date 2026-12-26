@@ -21,6 +21,9 @@ export function HashTarget() {
       const id = decodeURIComponent(window.location.hash.slice(1));
       if (!id) return;
       let el = document.getElementById(id);
+      // A target inside a folded section (a skincare product): unfold it first.
+      const fold = el?.parentElement?.closest("details");
+      if (fold) fold.open = true;
       const hidden = (e: HTMLElement | null) => !e || e.getClientRects().length === 0;
       if (hidden(el)) {
         const alt = document.getElementById(`${id}-m`);
@@ -36,9 +39,16 @@ export function HashTarget() {
     const t = window.setTimeout(run, 60);
     const onHash = () => run();
     window.addEventListener("hashchange", onHash);
+    // Next's <Link> changes the hash without a hashchange event, so a link to a folded card left it folded.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (a?.hash && a.pathname === window.location.pathname && document.getElementById(a.hash.slice(1))?.closest("details")) window.setTimeout(run, 60);
+    };
+    document.addEventListener("click", onClick);
     return () => {
       window.clearTimeout(t);
       window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
       marked?.removeAttribute("data-hash-target");
     };
   }, [pathname]);
