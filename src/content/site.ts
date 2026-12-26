@@ -94,8 +94,8 @@ export const locations: Location[] = [
 
 export const heroSlides: HeroSlide[] = [
   {
-    img: images.heroFamilyPark,
-    alt: "Family walking in a park",
+    img: images.heroHomeWinter,
+    alt: draft("Grandmother, parents and a toddler in winter coats, together in a snowy park"),
     eyebrow: "Refined by Medicine",
     h1: "One clinic.",
     h1em: "Every stage of feeling well.",

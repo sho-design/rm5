@@ -31,7 +31,7 @@ export default function ViHomePage() {
         coverage={viChrome.formsNote}
         tint={divisions.family.tint}
         accent="var(--rm-ink)"
-        img={images.heroFamilyPark}
+        img={images.heroFamilyWinter}
         imgAlt={c.imgAlt}
         pills={c.pills}
       />

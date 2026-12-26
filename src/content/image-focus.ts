@@ -4,6 +4,8 @@
  * image (November 2026). Photos without people, and the team portraits, keep the default centre.
  */
 export const imageFocus: Record<string, string> = {
+  "hf_20261226_203051_c9032ad4-73f4-471c-b444-8347e25824da.webp": "83% 0%",
+  "hf_20261226_202808_c85de882-ab3d-4a66-9b88-8e4b0f6da242.webp": "48% 14%",
   "hf_20260903_071606_44b313fa-3033-44bf-a024-17701e5927ec.webp": "40% 8%",
   "hf_20260909_210338_1f84abb8-ac77-4c13-9c48-3229a771d31d.webp": "40% 12%",
   "hf_20260909_211042_a7b5fb6e-1495-4937-b800-a600b041bfa1.webp": "50% 15%",

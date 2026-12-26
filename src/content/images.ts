@@ -13,7 +13,11 @@ const CDN = "/images/";
 const u = (f: string) => CDN + f.replace(/\.(png|jpe?g)$/i, ".webp");
 
 export const images = {
-  /** Home hero slide 1 and Maple placeholder */
+  /** Home hero slide 1 for winter (Dec 2026): family on the right, clear of the headline. Go back to heroFamilyPark in spring. */
+  heroHomeWinter: u("hf_20261226_203051_c9032ad4-73f4-471c-b444-8347e25824da.png"),
+  /** Vietnamese home hero for winter. Go back to heroFamilyPark in spring. */
+  heroFamilyWinter: u("hf_20261226_202808_c85de882-ab3d-4a66-9b88-8e4b0f6da242.png"),
+  /** Autumn family walk: gift cards and Maple placeholder; home hero slide 1 outside winter */
   heroFamilyPark: u(
     "hf_20260909_211042_a7b5fb6e-1495-4937-b800-a600b041bfa1.png",
   ),

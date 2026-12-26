@@ -860,3 +860,7 @@ Follow-up (2026-12-26, clinic asked): the treatment menu, the tools strip, the f
 
 - **Holidays:** the open or closed status, booking calendar, hours table, women's health day and the iron, series and event planners now close on Ontario statutory holidays (`src/lib/holidays.ts`): New Year's Day, Family Day, Victoria Day, Canada Day, Labour Day, Thanksgiving, Christmas Day and Boxing Day. Good Friday is already closed, as every Friday is. The home page lists the next three closures by itself. For the clinic to confirm: the holiday list, and whether another day is closed when a holiday falls on a weekend. One-off closures go in `extraClosures`; Dec 27 to 31, 2026 are there, matching the clinic's Google listing (closed Dec 26 to Jan 1). New wording on the hours table: "Holiday closure: Dec 26 to Jan 1."
 - **Skincare page:** products are compact rows folded by step, and the home regimens open on tap. "Photo coming soon" is gone. New wording: "Everything we carry, by step.", "Closed Thanksgiving Monday", and "a Friday or a holiday" in the series and event planners.
+
+## Winter home photos (2026-12-26)
+
+- The first home slide and the Vietnamese home page show generated winter family photos (placeholders, like the rest). New alt text: "Grandmother, parents and a toddler in winter coats, together in a snowy park". Switch both back to `heroFamilyPark` in spring.
