@@ -4,15 +4,21 @@ import { useEffect, useState } from "react";
 import { Dot } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { locationsCopy } from "@/content/about";
-import { holidayLocal } from "@/lib/holidays";
-import { openStatus, shortRange, torontoNow } from "@/lib/hours";
+import { holidayLocal, upcomingClosures } from "@/lib/holidays";
+import { closureDates, openStatus, shortRange, torontoNow } from "@/lib/hours";
+
+/** The next holiday closure when it is within two weeks: "Dec 26 to Jan 1". */
+function closureSoon(now: Date): string | null {
+  const [c] = upcomingClosures(now, 1);
+  return c && c.date.getTime() - now.getTime() < 14 * 86400000 ? closureDates(c) : null;
+}
 
 /**
  * Hours table. For the open clinic it also shows a live open-now dot and
  * status line, computed on the client so static pages never go stale.
  */
 export function HoursCard({ hours, live }: { hours: [string, string][]; live: boolean }) {
-  const [status, setStatus] = useState<{ text: string; open: boolean; today: number; holiday: string | null } | null>(null);
+  const [status, setStatus] = useState<{ text: string; open: boolean; today: number; holiday: string | null; soon: string | null } | null>(null);
 
   useEffect(() => {
     if (!live) {
@@ -21,7 +27,7 @@ export function HoursCard({ hours, live }: { hours: [string, string][]; live: bo
     }
     const tick = () => {
       const now = torontoNow();
-      setStatus({ ...openStatus(now), today: (now.getDay() + 6) % 7, holiday: holidayLocal(now) });
+      setStatus({ ...openStatus(now), today: (now.getDay() + 6) % 7, holiday: holidayLocal(now), soon: closureSoon(now) });
     };
     tick();
     const id = window.setInterval(tick, 60_000);
@@ -39,6 +45,11 @@ export function HoursCard({ hours, live }: { hours: [string, string][]; live: bo
           </span>
         ) : null}
       </div>
+      {status?.soon ? (
+        <p className="rounded-[12px] bg-[color:var(--status-warning-bg)] px-3.5 py-2.5 text-[14px] font-semibold text-sun-ink">
+          {locationsCopy.holidayClosed(status.soon)}
+        </p>
+      ) : null}
       {hours.map(([d, t], i) => {
         const today = status?.today === i;
         return (
@@ -48,7 +59,7 @@ export function HoursCard({ hours, live }: { hours: [string, string][]; live: bo
               {/* Bold alone did not mark today for a low-vision tester (round 25, Rosa). */}
               {today ? <span className="ml-2 rounded-chip bg-sun px-2 py-0.5 text-[13px] font-semibold text-ink">{locationsCopy.today}</span> : null}
             </span>
-            <span className={cn("whitespace-nowrap text-right", today && t !== "Closed" && !status?.holiday ? "text-primary" : "text-muted")}>{today && status?.holiday ? `Closed, ${status.holiday}` : shortRange(t)}</span>
+            <span className={cn("whitespace-nowrap text-right", today && t !== "Closed" && !status?.holiday ? "text-primary" : "text-muted")}>{today && status?.holiday ? "Closed" : shortRange(t)}</span>
           </div>
         );
       })}

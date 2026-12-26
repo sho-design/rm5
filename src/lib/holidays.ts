@@ -8,7 +8,14 @@ import { openingHours } from "@/content/site";
  */
 
 /** One-off closures by date, "YYYY-MM-DD": reason. */
-export const extraClosures: Record<string, string> = {};
+export const extraClosures: Record<string, string> = {
+  // Holiday break, Dec 26, 2026 to Jan 1, 2027, as on the clinic's Google listing.
+  "2026-12-27": "holiday break",
+  "2026-12-28": "holiday break",
+  "2026-12-29": "holiday break",
+  "2026-12-30": "holiday break",
+  "2026-12-31": "holiday break",
+};
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const nthMonday = (y: number, m: number, n: number) => 1 + ((8 - new Date(Date.UTC(y, m, 1)).getUTCDay()) % 7) + (n - 1) * 7;
@@ -47,13 +54,26 @@ export function nearestOpenUTC(d: Date, step: 1 | -1): Date {
   return out;
 }
 
-/** The next holiday closures from a wall-clock date, today included: [{ name, date }]. */
-export function upcomingClosures(from: Date, count: number): { name: string; date: Date }[] {
-  const out: { name: string; date: Date }[] = [];
-  for (let i = 0; out.length < count && i < 400; i++) {
+export interface Closure {
+  name: string;
+  date: Date;
+  /** Last day closed; the same as `date` for a single day. */
+  end: Date;
+}
+
+/** The next holiday closures from a wall-clock date, today included. Days in a row are one closure. */
+export function upcomingClosures(from: Date, count: number): Closure[] {
+  const out: Closure[] = [];
+  for (let i = 0; i < 400; i++) {
     const date = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
     const name = holidayLocal(date);
-    if (name) out.push({ name, date });
+    if (!name) continue;
+    const prev = out[out.length - 1];
+    if (prev && Math.round((date.getTime() - prev.end.getTime()) / 86400000) === 1) {
+      prev.end = date;
+      prev.name = "holidays";
+    } else if (out.length === count) break;
+    else out.push({ name, date, end: date });
   }
   return out;
 }

@@ -204,6 +204,7 @@ export const locationsCopy = {
   directions: "Get directions",
   hours: "Hours",
   today: draft("Today"),
+  holidayClosed: (dates: string) => draft(`Holiday closure: ${dates}.`),
   servicesAt: "Services at ",
   book: "Book",
   learn: "Learn more",
